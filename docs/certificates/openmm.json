@@ -1,0 +1,40 @@
+{
+ "clean": 55,
+ "code": "openmm",
+ "did_not_run": 0,
+ "field": "molecular dynamics",
+ "issued_utc": "2026-12-25T18:04:58Z",
+ "known_issues_seen": {
+  "openmm#5612": {
+   "report": "https://github.com/openmm/openmm/issues/5612",
+   "results": 6
+  }
+ },
+ "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
+ "models_tested": 60,
+ "name": "OpenMM",
+ "night": "2026-12-25",
+ "release": "OpenMM 8.6.1",
+ "rerun": "python watch/nightly.py openmm --date 2026-12-25",
+ "results_sha256": "621ae3b161270ded030402c29f2895be42d4d432197169ac80c63e1e4ec5aa16",
+ "rules": [
+  {
+   "rule": "translation",
+   "statement": "moving every atom leaves energy and forces unchanged"
+  },
+  {
+   "rule": "platforms",
+   "statement": "Reference and CPU platforms agree to the CPU platform's precision"
+  },
+  {
+   "rule": "equivalent box",
+   "statement": "equivalent periodic box vectors give the same result"
+  }
+ ],
+ "schema": "physics-certificate/0.1",
+ "seeds_from": 10358000,
+ "source_commit": "2d68f7e1d43629191f8f281a8d379bb7c04c1b69",
+ "unmatched_results": 0,
+ "verdict": "PASS WITH KNOWN ISSUES",
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51826232854"
+}

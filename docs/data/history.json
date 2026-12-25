@@ -5,13 +5,14 @@
    "date": "2026-12-25",
    "version": "GROMACS 2026.3-conda_forge (double precision)",
    "seeds_from": 10358000,
-   "systems": 15,
-   "clean": 15,
+   "systems": 22,
+   "clean": 22,
    "errors": 0,
    "known": {},
    "new": [],
-   "minutes": 0.2,
-   "known_links": {}
+   "minutes": 0.4,
+   "known_links": {},
+   "rules": {}
   },
   {
    "code": "lammps",
@@ -33,21 +34,81 @@
    }
   },
   {
+   "code": "modflow",
+   "date": "2026-12-25",
+   "version": "MODFLOW 6 6.8.2",
+   "seeds_from": 10358000,
+   "systems": 48,
+   "clean": 46,
+   "errors": 2,
+   "known": {},
+   "new": [],
+   "minutes": 0.3,
+   "known_links": {},
+   "rules": {
+    "mirror": {
+     "n": 46,
+     "max_abs": 1.6438864469383254e-11
+    },
+    "transpose": {
+     "n": 46,
+     "max_abs": 6.212103304368904e-13
+    },
+    "scale": {
+     "n": 30,
+     "max_abs": 7.802880504949285e-12
+    },
+    "superpose": {
+     "n": 30,
+     "max_abs": 6.975405902690093e-12
+    },
+    "wellorder": {
+     "n": 23,
+     "max_abs": 0.0
+    },
+    "wellsplit": {
+     "n": 30,
+     "max_abs": 0.0
+    },
+    "solver": {
+     "n": 46,
+     "max_abs": 1.1626990197985819e-11
+    },
+    "budget_pct": {
+     "n": 46,
+     "max_abs": 0.0
+    },
+    "rivorder": {
+     "n": 16,
+     "max_abs": 0.0
+    },
+    "drnsplit": {
+     "n": 16,
+     "max_abs": 1.700067884958949e-13
+    },
+    "pkgsplit": {
+     "n": 16,
+     "max_abs": 0.0
+    }
+   }
+  },
+  {
    "code": "openmm",
    "date": "2026-12-25",
    "version": "OpenMM 8.6.1",
    "seeds_from": 10358000,
-   "systems": 40,
-   "clean": 38,
+   "systems": 60,
+   "clean": 55,
    "errors": 0,
    "known": {
-    "openmm#5612": 3
+    "openmm#5612": 6
    },
    "new": [],
-   "minutes": 0.0,
+   "minutes": 0.1,
    "known_links": {
     "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
-   }
+   },
+   "rules": {}
   },
   {
    "code": "pyscf",
@@ -61,6 +122,43 @@
    "new": [],
    "minutes": 0.1,
    "known_links": {}
+  },
+  {
+   "code": "swmm",
+   "date": "2026-12-25",
+   "version": "SWMM 5.2.4",
+   "seeds_from": 10358000,
+   "systems": 12,
+   "clean": 3,
+   "errors": 0,
+   "known": {
+    "swmm#254": 9,
+    "swmm#255": 1
+   },
+   "new": [],
+   "minutes": 0.0,
+   "known_links": {
+    "swmm#254": "https://github.com/USEPA/Stormwater-Management-Model/issues/254",
+    "swmm#255": "https://github.com/USEPA/Stormwater-Management-Model/issues/255"
+   },
+   "rules": {
+    "rename": {
+     "n": 12,
+     "max_abs": 0.0
+    },
+    "reorder": {
+     "n": 12,
+     "max_abs": 0.0026502821470586043
+    },
+    "units": {
+     "n": 12,
+     "max_abs": 0.01158439332544616
+    },
+    "continuity_max_abs_pct": {
+     "n": 12,
+     "max_abs": 0.87
+    }
+   }
   }
  ]
 }

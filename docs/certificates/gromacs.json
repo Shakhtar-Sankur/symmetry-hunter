@@ -1,0 +1,43 @@
+{
+ "clean": 22,
+ "code": "gromacs",
+ "did_not_run": 0,
+ "field": "molecular dynamics",
+ "issued_utc": "2026-12-25T18:04:58Z",
+ "known_issues_seen": {},
+ "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
+ "models_tested": 22,
+ "name": "GROMACS",
+ "night": "2026-12-25",
+ "release": "GROMACS 2026.3-conda_forge (double precision)",
+ "rerun": "python watch/nightly.py gromacs --date 2026-12-25",
+ "results_sha256": "bc2c532d59ca061fdb4e041819fc5e1c187266ac7a876513b0b5f28a64c02486",
+ "rules": [
+  {
+   "rule": "translation",
+   "statement": "moving every atom by the same vector leaves energies and forces unchanged"
+  },
+  {
+   "rule": "renumbering",
+   "statement": "renumbering atoms leaves energies and per-atom forces unchanged"
+  },
+  {
+   "rule": "equivalent box",
+   "statement": "equivalent triclinic descriptions of the same lattice give the same result"
+  },
+  {
+   "rule": "exact Ewald",
+   "statement": "electrostatic energies match an independent Ewald sum"
+  },
+  {
+   "rule": "free energy",
+   "statement": "free-energy end states match plain runs of each state"
+  }
+ ],
+ "schema": "physics-certificate/0.1",
+ "seeds_from": 10358000,
+ "source_commit": "2d68f7e1d43629191f8f281a8d379bb7c04c1b69",
+ "unmatched_results": 0,
+ "verdict": "PASS",
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51826232854"
+}
