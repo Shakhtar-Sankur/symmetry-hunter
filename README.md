@@ -1,6 +1,6 @@
 # Symmetry Hunter
 
-Automatic consistency testing for molecular simulation codes.
+Automatic consistency testing for molecular simulation and quantum chemistry codes.
 
 Physics gives every simulation rules that must hold exactly: moving the whole system, renumbering the atoms, running on more threads or more processors, or writing the same box in a different but equivalent form must not change the energy or the forces. Symmetry Hunter generates thousands of random systems, applies these transformations, and flags any result that changes by more than rounding. Where possible it also compares against an independent exact calculation (brute-force image sums, an independent Ewald sum).
 
@@ -14,6 +14,7 @@ New bugs, reported upstream:
 |---|---|---|
 | GROMACS 2026.4 (and 2023.3) | `coulombtype = Ewald` ignores the box tilt in the reciprocal sum, so energies and forces are wrong in triclinic boxes (up to 55 % in forces) and change when the system is translated. Tested fix included. | [gromacs#5872](https://gitlab.com/gromacs/gromacs/-/work_items/5872) |
 | LAMMPS develop | An atom one rounding step below a non-periodic upper boundary is lost (`change_box all triclinic`) or rejected (zero-tilt triclinic data file) because `Domain::x2lamda()` rounds its reduced coordinate to exactly 1.0. | [lammps#5409](https://github.com/lammps/lammps/issues/5409) |
+| PySCF 2.15.1 | Gamma-point FFTDF integrals crash with "buffer is too small for requested array" when the memory-based block size is smaller than the number of AOs; triggered by an equivalent, more skewed description of the same crystal. One-line fix included. | [pyscf#3756](https://github.com/pyscf/pyscf/issues/3756) |
 
 Known bugs it found again on its own (useful as a check that the method works):
 
@@ -31,6 +32,7 @@ Known bugs it found again on its own (useful as a check that the method works):
 | LAMMPS (develop) | 620 general + 300 edge-placement | 1 | 1 |
 | GROMACS 2023.3 / 2026.4 | 200 general + 80 free-energy | 1 | 2 |
 | OpenMM 8.6.1 | 300 | 0 | 1 |
+| PySCF 2.15.1 | 300 crystals (3D and 2D, skewed cells) + SCF checks | 1 | 0 |
 
 ## Nightly watch
 

@@ -18,6 +18,7 @@ REPO = 'https://github.com/Shakhtar-Sankur/symmetry-hunter'
 FOUND = [
     ('GROMACS', 'coulombtype = Ewald ignores the box tilt: wrong energies and forces in triclinic boxes', 'https://gitlab.com/gromacs/gromacs/-/work_items/5872', 'gromacs#5872'),
     ('LAMMPS', 'atom one rounding step below a non-periodic wall is lost or rejected in a triclinic box', 'https://github.com/lammps/lammps/issues/5409', 'lammps#5409'),
+    ('PySCF', 'FFTDF Gamma-point integrals crash ("buffer is too small") for an equivalent, more skewed description of the same crystal', 'https://github.com/pyscf/pyscf/issues/3756', 'pyscf#3756'),
 ]
 
 def load_history():
