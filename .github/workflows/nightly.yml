@@ -51,7 +51,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/potentials"
           for f in Cu_u3.eam Si.sw Si.tersoff; do
-            curl -fsSL -o "$RUNNER_TEMP/potentials/$f" "https://raw.githubusercontent.com/lammps/lammps/develop/potentials/$f"
+            curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors -o "$RUNNER_TEMP/potentials/$f" "https://raw.githubusercontent.com/lammps/lammps/develop/potentials/$f"
           done
           echo "LMPPOT=$RUNNER_TEMP/potentials" >> "$GITHUB_ENV"
       - name: Install EPA SWMM (swmm-toolkit)
