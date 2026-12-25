@@ -1,3 +1,103 @@
 {
- "runs": []
+ "runs": [
+  {
+   "code": "gromacs",
+   "date": "2026-12-25",
+   "version": "GROMACS 2026.3-conda_forge (double precision)",
+   "seeds_from": 10358000,
+   "systems": 15,
+   "clean": 15,
+   "errors": 0,
+   "known": {},
+   "new": [],
+   "minutes": 0.2,
+   "known_links": {}
+  },
+  {
+   "code": "lammps",
+   "date": "2026-12-25",
+   "version": "LAMMPS 22 Jul 2025 - Update 6",
+   "seeds_from": 10358000,
+   "systems": 32,
+   "clean": 21,
+   "errors": 5,
+   "known": {
+    "lammps#5374": 2,
+    "lammps#5409": 10
+   },
+   "new": [
+    {
+     "kind": "hunt",
+     "seed": 10358002,
+     "detail": {
+      "variant": "to-triclinic",
+      "kind": "physics-violation",
+      "rel_dE": 3.300004819383186e-08,
+      "rel_dF": 1.750930811189551e-08,
+      "rel_dD": 2.8611825135137123e-09,
+      "worst_atom": 14,
+      "worst_pos": [
+       1.1566704530863,
+       3.1573992465947547,
+       0.041672857728383465
+      ],
+      "pe_base": 0.6198371638576734,
+      "pe_var": 0.6198371380546984
+     },
+     "system": {
+      "seed": 10358002,
+      "style": "coul/long+pppm",
+      "N": 73,
+      "L": [
+       5.456742559897459,
+       3.274045535938476,
+       6.548091071876952
+      ],
+      "boundary": "p p p",
+      "nt": 1,
+      "dyn": true,
+      "tri": false,
+      "mol": false,
+      "status": "ok",
+      "sec": 29.7
+     }
+    }
+   ],
+   "minutes": 20.3,
+   "known_links": {
+    "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
+    "lammps#5409": "https://github.com/lammps/lammps/issues/5409"
+   }
+  },
+  {
+   "code": "openmm",
+   "date": "2026-12-25",
+   "version": "OpenMM 8.6.1",
+   "seeds_from": 10358000,
+   "systems": 40,
+   "clean": 38,
+   "errors": 0,
+   "known": {
+    "openmm#5612": 3
+   },
+   "new": [],
+   "minutes": 0.0,
+   "known_links": {
+    "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
+   }
+  },
+  {
+   "code": "pyscf",
+   "date": "2026-12-25",
+   "version": "PySCF 2.15.1",
+   "seeds_from": 10358000,
+   "systems": 60,
+   "clean": 59,
+   "errors": 1,
+   "known": {},
+   "new": [],
+   "minutes": 0.1,
+   "known_links": {}
+  }
+ ]
 }
