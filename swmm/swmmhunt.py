@@ -41,14 +41,14 @@ def inp(net, units='US', order=None, names=None):
          'START_DATE 01/01/2026', 'START_TIME 00:00:00', 'END_DATE 01/01/2026', 'END_TIME 06:00:00', 'REPORT_STEP 00:05:00',
          'WET_STEP 00:01:00', 'DRY_STEP 00:05:00', f'ROUTING_STEP {net["step"]}', 'ALLOW_PONDING NO', 'SKIP_STEADY_STATE NO',
          '[RAINGAGES]', f'G1 INTENSITY 0:05 1.0 TIMESERIES TS1',
-         '[SUBCATCHMENTS]'] + [f'{nm(s["name"])} G1 {nm(s["outlet"])} {A(s["area"]):.12g} {s["imperv"]:.12g} {L(s["width"]):.12g} {s["slope"]:.12g} 0' for s in perm('subs', net['subs'])] + \
-        ['[SUBAREAS]'] + [f'{nm(s["name"])} 0.012 0.15 {R(0.05):.12g} {R(0.1):.12g} 25 OUTLET' for s in perm('subs', net['subs'])] + \
-        ['[INFILTRATION]'] + [f'{nm(s["name"])} {R(3.0):.12g} {R(0.5):.12g} 4 7 0' for s in perm('subs', net['subs'])] + \
-        ['[JUNCTIONS]'] + [f'{nm(j["name"])} {L(j["invert"]):.12g} {L(j["maxdepth"]):.12g} 0 0 0' for j in perm('nodes', net['nodes'])] + \
-        ['[OUTFALLS]', f'{nm("OUT")} {L(net["outinv"]):.12g} FREE NO'] + \
-        ['[CONDUITS]'] + [f'{nm(c["name"])} {nm(c["frm"])} {nm(c["to"])} {L(c["length"]):.12g} {c["n"]:.12g} 0 0 0 0' for c in perm('links', net['links'])] + \
-        ['[XSECTIONS]'] + [f'{nm(c["name"])} CIRCULAR {L(c["diam"]):.12g} 0 0 0 1' for c in perm('links', net['links'])] + \
-        ['[TIMESERIES]'] + [f'TS1 {k * 5 // 60}:{k * 5 % 60:02d} {R(v):.12g}' for k, v in enumerate(net['storm'])] + \
+         '[SUBCATCHMENTS]'] + [f'{nm(s["name"])} G1 {nm(s["outlet"])} {A(s["area"]):.17g} {s["imperv"]:.17g} {L(s["width"]):.17g} {s["slope"]:.17g} 0' for s in perm('subs', net['subs'])] + \
+        ['[SUBAREAS]'] + [f'{nm(s["name"])} 0.012 0.15 {R(0.05):.17g} {R(0.1):.17g} 25 OUTLET' for s in perm('subs', net['subs'])] + \
+        ['[INFILTRATION]'] + [f'{nm(s["name"])} {R(3.0):.17g} {R(0.5):.17g} 4 7 0' for s in perm('subs', net['subs'])] + \
+        ['[JUNCTIONS]'] + [f'{nm(j["name"])} {L(j["invert"]):.17g} {L(j["maxdepth"]):.17g} 0 0 0' for j in perm('nodes', net['nodes'])] + \
+        ['[OUTFALLS]', f'{nm("OUT")} {L(net["outinv"]):.17g} FREE NO'] + \
+        ['[CONDUITS]'] + [f'{nm(c["name"])} {nm(c["frm"])} {nm(c["to"])} {L(c["length"]):.17g} {c["n"]:.17g} 0 0 0 0' for c in perm('links', net['links'])] + \
+        ['[XSECTIONS]'] + [f'{nm(c["name"])} CIRCULAR {L(c["diam"]):.17g} 0 0 0 1' for c in perm('links', net['links'])] + \
+        ['[TIMESERIES]'] + [f'TS1 {k * 5 // 60}:{k * 5 % 60:02d} {R(v):.17g}' for k, v in enumerate(net['storm'])] + \
         ['[REPORT]', 'SUBCATCHMENTS ALL', 'NODES ALL', 'LINKS ALL']
     return '\n'.join(o) + '\n'
 
