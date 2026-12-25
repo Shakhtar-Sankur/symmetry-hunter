@@ -59,7 +59,7 @@ def one(seed, keep=False):
             findings.append(dict(variant=name, kind='physics-violation', rel_dE=dE, rel_dF=dF, rel_dD=dD, worst_atom=worst,
                                  worst_pos=sysd['x'][worst].tolist(), pe_base=b['pe'], pe_var=r['pe']))
     if not keep and not findings: shutil.rmtree(base_dir, ignore_errors=True)
-    return dict(seed=seed, style=sysd['style'], N=N, boundary=sysd['boundary'], nt=sysd['nt'], dyn=sysd['dyn'], tri=sysd.get('tri'), mol=bool(sysd.get('topo')), status='ok', findings=findings)
+    return dict(seed=seed, style=sysd['style'], N=N, L=[float(v) for v in L], boundary=sysd['boundary'], nt=sysd['nt'], dyn=sysd['dyn'], tri=sysd.get('tri'), mol=bool(sysd.get('topo')), status='ok', findings=findings)
 if __name__ == '__main__':
     a, b = int(sys.argv[1]), int(sys.argv[2]); outf = sys.argv[3] if len(sys.argv) > 3 else 'results.jsonl'
     for seed in range(a, b):

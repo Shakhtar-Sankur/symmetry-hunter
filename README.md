@@ -32,6 +32,12 @@ Known bugs it found again on its own (useful as a check that the method works):
 | GROMACS 2023.3 / 2026.4 | 200 general + 80 free-energy | 1 | 2 |
 | OpenMM 8.6.1 | 300 | 0 | 1 |
 
+## Nightly watch
+
+A GitHub Actions workflow (`.github/workflows/nightly.yml`) runs every night at 20:23 UTC. It installs the latest conda-forge releases of LAMMPS, GROMACS (double precision), OpenMM and PySCF, tests a new batch of random systems in each (seeds come from the date, so any night can be re-run exactly), and publishes the results to the dashboard: **https://shakhtar-sankur.github.io/symmetry-hunter/**
+
+Every result is sorted into *known* (matches a bug already reported upstream), *clean*, or *needs review*. A needs-review result opens an issue in this repository with the seed and the saved inputs; it is reduced and checked by hand against the latest release before anything is reported upstream. Run it locally with `python watch/nightly.py CODE --scale 0.1`.
+
 ## What is tested
 
 **LAMMPS** (`lammps/`): 22 pair styles (LJ family, Coulomb cut/DSF/Wolf, Ewald, PPPM, Buckingham, Born, Morse, Yukawa, Mie, Gauss, Beck, soft, EAM, Stillinger-Weber, Tersoff), molecules with bonds, angles and dihedrals, orthogonal and triclinic boxes, short dynamics. Transformations: renumbering, translation with wrapping, moving the box origin, axis permutation, conversion to triclinic, 1-4 MPI ranks on different processor grids, OpenMP threads, newton on/off, neighbor-list settings. `edgehunt.py` places atoms exactly on, and one rounding step beside, every box face and processor split plane, and checks reading, restarts, `write_data`, `replicate`, `change_box` and zero-step runs.

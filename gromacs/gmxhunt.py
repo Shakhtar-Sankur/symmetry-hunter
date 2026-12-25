@@ -96,7 +96,10 @@ def run(d, s, x, order, mdrun_args, mdp_kw={}):
     open(f'{d}/grompp.mdp', 'w').write(mdp(s, **mdp_kw))
     r = subprocess.run([GMX, 'grompp', '-f', 'grompp.mdp', '-c', 'conf.gro', '-p', 'topol.top', '-o', 't.tpr', '-maxwarn', '10'],
                        cwd=d, capture_output=True, text=True)
-    if r.returncode: return dict(err='grompp: ' + ' '.join((r.stdout + r.stderr).split('Fatal error:')[-1].split()[:40]))
+    if r.returncode:
+        full = r.stdout + r.stderr
+        if 'cut-off length is longer' in full: return dict(err='grompp: cut-off length is longer than half the box (invalid test input)')
+        return dict(err='grompp: ' + ' '.join(full.split('Fatal error:')[-1].split()[:40]))
     r = subprocess.run([GMX, 'mdrun', '-s', 't.tpr', '-deffnm', 't', *mdrun_args], cwd=d, capture_output=True, text=True, timeout=300)
     if r.returncode: return dict(err='mdrun: ' + ' '.join((r.stdout + r.stderr).split('Fatal error:')[-1].split()[:40]))
     e = subprocess.run([GMX, 'energy', '-f', 't.edr', '-o', 'e.xvg', '-dp'], cwd=d, input='Potential\n', capture_output=True, text=True)

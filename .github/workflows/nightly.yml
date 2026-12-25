@@ -1,0 +1,86 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: '23 20 * * *'        # 20:23 UTC every night
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: 'Batch size multiplier (1 = full nightly batch)'
+        default: '1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - code: lammps
+            pkgs: lammps numpy
+          - code: gromacs
+            pkgs: gromacs=*=nompi_dblprec* numpy
+          - code: openmm
+            pkgs: openmm numpy
+          - code: pyscf
+            pkgs: pyscf numpy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: sh
+          create-args: python=3.12 ${{ matrix.pkgs }}
+          condarc: |
+            channels:
+              - conda-forge
+            channel_priority: strict
+      - name: Run Symmetry Hunter
+        shell: bash -el {0}
+        run: python watch/nightly.py ${{ matrix.code }} --scale "${{ inputs.scale || '1' }}" --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.code }}
+          path: results
+          retention-days: 30
+          if-no-files-found: warn
+
+  publish:
+    needs: hunt
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: all
+      - name: Update history and dashboard
+        run: python3 watch/aggregate.py all
+      - name: Commit dashboard
+        run: |
+          git config user.name "Sankur Kundu"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Nightly results $(date -u +%Y-%m-%d)"
+          git push
+      - name: Open an issue for new findings
+        if: hashFiles('new_findings.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s new_findings.md ]; then
+            gh issue create --title "Nightly $(date -u +%Y-%m-%d): results to review" --body-file new_findings.md
+          fi
