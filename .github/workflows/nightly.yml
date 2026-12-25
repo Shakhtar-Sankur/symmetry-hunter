@@ -42,6 +42,14 @@ jobs:
             channels:
               - conda-forge
             channel_priority: strict
+      - name: Fetch LAMMPS potential files
+        if: matrix.code == 'lammps'
+        run: |
+          mkdir -p "$RUNNER_TEMP/potentials"
+          for f in Cu_u3.eam Si.sw Si.tersoff; do
+            curl -fsSL -o "$RUNNER_TEMP/potentials/$f" "https://raw.githubusercontent.com/lammps/lammps/develop/potentials/$f"
+          done
+          echo "LMPPOT=$RUNNER_TEMP/potentials" >> "$GITHUB_ENV"
       - name: Run Symmetry Hunter
         shell: bash -el {0}
         run: python watch/nightly.py ${{ matrix.code }} --scale "${{ inputs.scale || '1' }}" --out results

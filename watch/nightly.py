@@ -72,6 +72,8 @@ def classify_lammps(rec, kind):
                 continue                                   # feature not in this build: not a finding
             if f['kind'] == 'error-only-in-variant' and ('Lost atoms' in msg or 'Did not assign all atoms' in msg) and 'tri' in f['variant']:
                 out.append(('lammps#5409', f))
+            elif f['kind'] == 'physics-violation' and 'pppm' in str(rec.get('style')) and f.get('rel_dE', 1) < 1e-5 and f.get('rel_dF', 1) < 1e-4:
+                continue                                   # PPPM is a grid method (accuracy ~1e-6): rounding, not a finding
             elif f['kind'] == 'physics-violation' and f.get('worst_pos') is not None and rec.get('L') and near_face(f['worst_pos'], rec['L']):
                 out.append(('lammps#5374', f))
             elif f['kind'] == 'physics-violation' and f['variant'] in ('move-box', 'translate-wrap') and not rec.get('tri'):

@@ -19,50 +19,13 @@
    "version": "LAMMPS 22 Jul 2025 - Update 6",
    "seeds_from": 10358000,
    "systems": 32,
-   "clean": 21,
+   "clean": 22,
    "errors": 5,
    "known": {
     "lammps#5374": 2,
     "lammps#5409": 10
    },
-   "new": [
-    {
-     "kind": "hunt",
-     "seed": 10358002,
-     "detail": {
-      "variant": "to-triclinic",
-      "kind": "physics-violation",
-      "rel_dE": 3.300004819383186e-08,
-      "rel_dF": 1.750930811189551e-08,
-      "rel_dD": 2.8611825135137123e-09,
-      "worst_atom": 14,
-      "worst_pos": [
-       1.1566704530863,
-       3.1573992465947547,
-       0.041672857728383465
-      ],
-      "pe_base": 0.6198371638576734,
-      "pe_var": 0.6198371380546984
-     },
-     "system": {
-      "seed": 10358002,
-      "style": "coul/long+pppm",
-      "N": 73,
-      "L": [
-       5.456742559897459,
-       3.274045535938476,
-       6.548091071876952
-      ],
-      "boundary": "p p p",
-      "nt": 1,
-      "dyn": true,
-      "tri": false,
-      "mol": false,
-      "status": "ok",
-      "sec": 29.7
-     }
-    }
-   ],
+   "new": [],
    "minutes": 20.3,
    "known_links": {
     "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
