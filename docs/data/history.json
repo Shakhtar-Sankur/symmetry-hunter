@@ -1,3 +1,137 @@
 {
- "runs": []
+ "runs": [
+  {
+   "code": "gromacs",
+   "date": "2026-12-25",
+   "version": "GROMACS 2026.3-conda_forge (double precision)",
+   "seeds_from": 10358000,
+   "systems": 15,
+   "clean": 14,
+   "errors": 0,
+   "known": {},
+   "new": [
+    {
+     "kind": "fep",
+     "seed": 10358500,
+     "detail": [
+      "translate",
+      5.612028034418457e-07,
+      8.656646972277951e-05,
+      0.00020991470920171185
+     ],
+     "system": {
+      "seed": 10358500,
+      "coul": "pme",
+      "vdwmod": "Force-switch",
+      "scf": "beutler",
+      "alpha": 0.5,
+      "scpower": 2,
+      "sccoul": "no",
+      "tri": true,
+      "n": 85,
+      "npert": 20
+     }
+    }
+   ],
+   "minutes": 0.3,
+   "known_links": {}
+  },
+  {
+   "code": "lammps",
+   "date": "2026-12-25",
+   "version": "LAMMPS 22 Jul 2025 - Update 6",
+   "seeds_from": 10358000,
+   "systems": 0,
+   "clean": 0,
+   "errors": 0,
+   "known": {},
+   "new": [],
+   "minutes": 1.8,
+   "known_links": {}
+  },
+  {
+   "code": "openmm",
+   "date": "2026-12-25",
+   "version": "OpenMM 8.6.1",
+   "seeds_from": 10358000,
+   "systems": 40,
+   "clean": 37,
+   "errors": 0,
+   "known": {
+    "openmm#5612": 2
+   },
+   "new": [
+    {
+     "kind": "hunt",
+     "seed": 10358031,
+     "detail": {
+      "variant": "cpu-1thread",
+      "kind": "physics-violation",
+      "rel_dE": 0.00011058079650907158,
+      "rel_dF": 9.180763183777418e-07,
+      "E_base": 86.72643541447363,
+      "E_var": 86.71683684260736
+     },
+     "system": {
+      "seed": 10358031,
+      "method": "LJPME",
+      "N": 75,
+      "tri": false,
+      "bonds": 46,
+      "switch": false,
+      "dispcorr": true,
+      "sec": 0.1
+     }
+    },
+    {
+     "kind": "hunt",
+     "seed": 10358031,
+     "detail": {
+      "variant": "cpu-4threads",
+      "kind": "physics-violation",
+      "rel_dE": 0.00011058079650645212,
+      "rel_dF": 9.180763183777418e-07,
+      "E_base": 86.72643541447363,
+      "E_var": 86.71683684260759
+     },
+     "system": {
+      "seed": 10358031,
+      "method": "LJPME",
+      "N": 75,
+      "tri": false,
+      "bonds": 46,
+      "switch": false,
+      "dispcorr": true,
+      "sec": 0.1
+     }
+    },
+    {
+     "kind": "hunt",
+     "seed": 10358036,
+     "detail": {
+      "variant": "renumber",
+      "kind": "physics-violation",
+      "rel_dE": 7.971024461868424e-06,
+      "rel_dF": 4.637359356530525e-05,
+      "E_base": -1826.9928429955787,
+      "E_var": -1827.0074067654402
+     },
+     "system": {
+      "seed": 10358036,
+      "method": "PME",
+      "N": 96,
+      "tri": true,
+      "bonds": 0,
+      "switch": false,
+      "dispcorr": false,
+      "sec": 0.1
+     }
+    }
+   ],
+   "minutes": 0.0,
+   "known_links": {
+    "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
+   }
+  }
+ ]
 }
