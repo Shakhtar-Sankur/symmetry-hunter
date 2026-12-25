@@ -2,7 +2,7 @@
 
     python watch/nightly.py CODE [--date YYYY-MM-DD] [--scale S] [--out results]
 
-CODE is lammps, gromacs, openmm or pyscf. Seeds are derived from the date, so every night
+CODE is lammps, gromacs, openmm, pyscf, modflow (USGS MODFLOW 6) or swmm (EPA SWMM 5). Seeds are derived from the date, so every night
 tests new random systems and any night can be re-run exactly. Every finding is sorted into
 'known' (already reported upstream), 'tolerance' (grid/precision effects the hunters accept)
 or 'new'. New findings keep their full input directory for reproduction.
@@ -18,6 +18,10 @@ KNOWN = {
     'lammps#5409': 'https://github.com/lammps/lammps/issues/5409',
     'lammps#5374': 'https://github.com/lammps/lammps/issues/5374',
     'openmm#5612': 'https://github.com/openmm/openmm/issues/5612',
+    'pyscf#3756': 'https://github.com/pyscf/pyscf/issues/3756',
+    'swmm#253': 'https://github.com/USEPA/Stormwater-Management-Model/issues/253',
+    'swmm#254': 'https://github.com/USEPA/Stormwater-Management-Model/issues/254',
+    'swmm#255': 'https://github.com/USEPA/Stormwater-Management-Model/issues/255',
 }
 
 def which(*names):
@@ -35,6 +39,13 @@ def version(code, exe):
             out = subprocess.run([exe, '-quiet', '--version'], capture_output=True, text=True, timeout=60).stdout
             v = re.search(r'GROMACS version:\s*(\S+)', out); p = re.search(r'Precision:\s*(\S+)', out)
             return f"GROMACS {v.group(1) if v else '?'} ({p.group(1) if p else '?'} precision)"
+        if code == 'modflow':
+            out = subprocess.run([exe, '-v'], capture_output=True, text=True, timeout=60).stdout
+            v = re.search(r'(\d+\.\d+\.\d+)', out)
+            return f"MODFLOW 6 {v.group(1) if v else '?'}"
+        if code == 'swmm':
+            out = subprocess.run([sys.executable, '-c', 'from swmm.toolkit import solver; print(solver.swmm_get_version())'], capture_output=True, text=True, timeout=120).stdout.strip()
+            return f'SWMM {out[0]}.{out[1]}.{int(out[2:])}' if out.isdigit() and len(out) >= 4 else f'SWMM {out}'
         mod = {'openmm': 'openmm', 'pyscf': 'pyscf'}[code]
         out = subprocess.run([sys.executable, '-c', f'import {mod}; print({mod}.__version__)'], capture_output=True, text=True, timeout=120).stdout.strip()
         return f'{code.upper() if code == "pyscf" else "OpenMM"} {out}'.replace('PYSCF', 'PySCF')
@@ -113,13 +124,37 @@ def classify_openmm(rec):
             out.append(('new', f))
     return out
 
+def classify_modflow(rec):
+    if rec.get('err'):
+        return [('error', rec['err'][-200:])]     # e.g. a random model with no steady solution (cut-off cells, over-pumping)
+    return [('new', v) for v in rec.get('viol', [])]
+
+def classify_swmm(rec):
+    if rec.get('err'): return [('error', rec['err'][-200:])]
+    out = []
+    for k, v in rec.get('viol', []):
+        if isinstance(v, str): out.append(('error', v))
+        elif k == 'reorder' and rec.get('routing') == 'KINWAVE': out.append(('swmm#255', (k, v)))   # loose kinematic-wave tolerance
+        elif k == 'units': out.append(('swmm#254', (k, v)))                                          # rounded unit constants
+        else: out.append(('new', (k, v)))
+    return out
+
+def rule_stats(records):
+    """Largest value of every numeric check over all records that carry a 'checks' dict."""
+    st = {}
+    for kind, r in records:
+        for k, v in (r.get('checks') or {}).items():
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                d = st.setdefault(k, dict(n=0, max_abs=0.0)); d['n'] += 1; d['max_abs'] = max(d['max_abs'], abs(float(v)))
+    return st
+
 def classify_pyscf(rec):
     if rec.get('err'): return [('error', rec['err'])]
     return [('new', v) for v in rec.get('viol', [])]
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('code', choices=['lammps', 'gromacs', 'openmm', 'pyscf'])
+    ap.add_argument('code', choices=['lammps', 'gromacs', 'openmm', 'pyscf', 'modflow', 'swmm'])
     ap.add_argument('--date', default=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'))
     ap.add_argument('--scale', type=float, default=1.0, help='multiply the default number of systems')
     ap.add_argument('--out', default='results')
@@ -161,6 +196,20 @@ def main():
         records += [('hunt', r) for r in jsonl(os.path.join(work, 'hunt.jsonl'))]
         classify = lambda kind, r: classify_openmm(r)
         workdirs = {}
+    elif a.code == 'modflow':
+        exe = os.environ.get('MF6') or which('mf6')
+        env['MF6'] = exe; ver = version('modflow', exe)
+        run([sys.executable, os.path.join(ROOT, 'modflow', 'mf6hunt.py'), os.path.join(work, 'linear.jsonl'), str(seed0), str(n(100))], work, env, log, 3600)
+        run([sys.executable, os.path.join(ROOT, 'modflow', 'mf6nl.py'), os.path.join(work, 'nonlinear.jsonl'), str(seed0), str(n(60))], work, env, log, 3600)
+        records += [('linear', r) for r in jsonl(os.path.join(work, 'linear.jsonl'))] + [('nonlinear', r) for r in jsonl(os.path.join(work, 'nonlinear.jsonl'))]
+        classify = lambda kind, r: classify_modflow(r)
+        workdirs = {}
+    elif a.code == 'swmm':
+        ver = version('swmm', None)
+        run([sys.executable, os.path.join(ROOT, 'swmm', 'swmmhunt.py'), os.path.join(work, 'swmm.jsonl'), str(seed0), str(n(40))], work, env, log, 3600)
+        records += [('network', r) for r in jsonl(os.path.join(work, 'swmm.jsonl'))]
+        classify = lambda kind, r: classify_swmm(r)
+        workdirs = {}
     else:
         ver = version('pyscf', None)
         run([sys.executable, os.path.join(ROOT, 'pyscf', 'pbchunt.py'), os.path.join(work, 'ints.jsonl'), str(seed0), str(n(300))], work, env, log, 3600)
@@ -186,6 +235,7 @@ def main():
                     shutil.copytree(src, os.path.join(a.out, 'repro', a.code, f'{kind}-{r.get("seed")}'), dirs_exist_ok=True)
     summary['minutes'] = round((time.time() - t0) / 60, 1)
     summary['known_links'] = {k: KNOWN[k] for k in summary['known']}
+    summary['rules'] = rule_stats(records)
     json.dump(summary, open(os.path.join(a.out, f'{a.code}.json'), 'w'), indent=1, default=str)
     print(json.dumps({k: v for k, v in summary.items() if k != 'new'} | {'new': len(summary['new'])}, default=str))
     shutil.rmtree(work, ignore_errors=True)

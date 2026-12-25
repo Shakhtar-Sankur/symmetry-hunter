@@ -10,8 +10,8 @@ import glob, html, json, os, sys, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
 HIST = os.path.join(DOCS, 'data', 'history.json')
-CODES = ['lammps', 'gromacs', 'openmm', 'pyscf']
-NAMES = {'lammps': 'LAMMPS', 'gromacs': 'GROMACS', 'openmm': 'OpenMM', 'pyscf': 'PySCF'}
+CODES = ['lammps', 'gromacs', 'openmm', 'pyscf', 'modflow', 'swmm']
+NAMES = {'lammps': 'LAMMPS', 'gromacs': 'GROMACS', 'openmm': 'OpenMM', 'pyscf': 'PySCF', 'modflow': 'MODFLOW 6 (USGS)', 'swmm': 'SWMM 5 (EPA)'}
 REPO = 'https://github.com/Shakhtar-Sankur/symmetry-hunter'
 
 # Bugs found by Symmetry Hunter and reported upstream (shown on the page).
@@ -19,6 +19,9 @@ FOUND = [
     ('GROMACS', 'coulombtype = Ewald ignores the box tilt: wrong energies and forces in triclinic boxes', 'https://gitlab.com/gromacs/gromacs/-/work_items/5872', 'gromacs#5872'),
     ('LAMMPS', 'atom one rounding step below a non-periodic wall is lost or rejected in a triclinic box', 'https://github.com/lammps/lammps/issues/5409', 'lammps#5409'),
     ('PySCF', 'FFTDF Gamma-point integrals crash ("buffer is too small") for an equivalent, more skewed description of the same crystal', 'https://github.com/pyscf/pyscf/issues/3756', 'pyscf#3756'),
+    ('EPA SWMM 5', 'buffer overflow: realpath() writes into the 260-byte InpDir (any relative input path aborts a fortified Linux build)', 'https://github.com/USEPA/Stormwater-Management-Model/issues/253', 'swmm#253'),
+    ('EPA SWMM 5', 'rounded unit constants: the same network gives up to 3.3% different flows in US and SI units', 'https://github.com/USEPA/Stormwater-Management-Model/issues/254', 'swmm#254'),
+    ('EPA SWMM 5', 'kinematic-wave tolerance EPSIL = 0.001: input order changes flows by up to 0.67%', 'https://github.com/USEPA/Stormwater-Management-Model/issues/255', 'swmm#255'),
 ]
 
 def load_history():
@@ -79,7 +82,7 @@ def write_page(hist):
     page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Symmetry Hunter nightly</title>
-<meta name="description" content="Nightly physics-consistency checks of LAMMPS, GROMACS, OpenMM and PySCF.">
+<meta name="description" content="Nightly physics-consistency checks and signed certificates for LAMMPS, GROMACS, OpenMM, PySCF, USGS MODFLOW 6 and EPA SWMM 5.">
 <style>
 :root{{--bg:#fbfaf7;--fg:#1d1c1a;--muted:#6b675f;--line:#e4e0d8;--card:#ffffff;--ok:#1f7a4d;--okbg:#e3f3ea;--bad:#a1321f;--badbg:#f8e4df;--acc:#2f5d8a}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#151514;--fg:#ecebe7;--muted:#a19d94;--line:#2e2d2a;--card:#1c1c1a;--ok:#6fd39f;--okbg:#17352a;--bad:#f09a86;--badbg:#3d1f19;--acc:#8db7e0}}}}
@@ -94,7 +97,8 @@ th{{font-size:12.5px;color:var(--muted);font-weight:600}}tr:last-child td{{borde
 .spark polyline{{fill:none;stroke:var(--acc);stroke-width:1.6}}ul{{padding-left:20px}}li{{margin:4px 0}}
 </style></head><body><main>
 <h1>Symmetry Hunter nightly</h1>
-<p class="muted">Every night, new random systems are run through LAMMPS, GROMACS, OpenMM and PySCF, then transformed in ways that must not change the result: moving or renumbering the atoms, other thread or rank counts, equivalent box shapes. Results are compared with each other and with exact references. <a href="{REPO}">Source and method</a>.</p>
+<p class="muted">Every night, new random systems are run through LAMMPS, GROMACS, OpenMM and PySCF, and new random groundwater and drainage models through USGS MODFLOW 6 and EPA SWMM 5. Each is then transformed in ways that must not change the result: moving, mirroring or renumbering the system, other thread or rank counts, equivalent box shapes, unit systems, input order. Results are compared with each other and with exact references. <a href="{REPO}">Source and method</a>.</p>
+<p><b><a href="certificates/">Signed physics certificates</a></b>: the latest result for every code as a certificate anyone can verify.</p>
 <div class="stats"><div class="stat"><span class="muted small">Systems tested</span><b>{total:,}</b></div>
 <div class="stat"><span class="muted small">Nights</span><b>{nights}</b></div>
 <div class="stat"><span class="muted small">Last run (UTC)</span><b>{e(last)}</b></div>
@@ -103,7 +107,7 @@ th{{font-size:12.5px;color:var(--muted);font-weight:600}}tr:last-child td{{borde
 <div class="wrap"><table><thead><tr><th>Code</th><th>Date</th><th class="num">Systems</th><th class="num">All time</th><th>Known issues seen</th><th>Status</th><th>Last 30 nights</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
 <p class="small muted">"Known issues seen" counts results that match a bug already reported upstream. "Needs review" means a result matched no known report; it is checked by hand before anything is reported.</p>
-<h2>Bugs found by Symmetry Hunter</h2><ul>{found}</ul>
+<h2>Bugs found and reported upstream</h2><ul>{found}</ul>
 <p class="small muted">Generated {datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")} UTC. Data: <a href="data/history.json">history.json</a>.</p>
 </main></body></html>
 '''

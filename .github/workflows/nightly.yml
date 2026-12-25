@@ -32,6 +32,10 @@ jobs:
             pkgs: openmm numpy
           - code: pyscf
             pkgs: pyscf numpy
+          - code: modflow
+            pkgs: modflow6 flopy numpy scipy
+          - code: swmm
+            pkgs: numpy pip
     steps:
       - uses: actions/checkout@v4
       - uses: mamba-org/setup-micromamba@v2
@@ -50,6 +54,10 @@ jobs:
             curl -fsSL -o "$RUNNER_TEMP/potentials/$f" "https://raw.githubusercontent.com/lammps/lammps/develop/potentials/$f"
           done
           echo "LMPPOT=$RUNNER_TEMP/potentials" >> "$GITHUB_ENV"
+      - name: Install EPA SWMM (swmm-toolkit)
+        if: matrix.code == 'swmm'
+        shell: bash -el {0}
+        run: pip install swmm-toolkit
       - name: Run Symmetry Hunter
         shell: bash -el {0}
         run: python watch/nightly.py ${{ matrix.code }} --scale "${{ inputs.scale || '1' }}" --out results
@@ -68,6 +76,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      id-token: write          # Sigstore keyless signing of the certificates
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -76,6 +85,15 @@ jobs:
           path: all
       - name: Update history and dashboard
         run: python3 watch/aggregate.py all
+      - name: Write physics certificates
+        run: python3 watch/certify.py all
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign certificates (Sigstore keyless, tied to this workflow)
+        run: |
+          for f in docs/certificates/*.json; do
+            case "$f" in *.sigstore.json) continue;; esac
+            cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"
+          done
       - name: Commit dashboard
         run: |
           git config user.name "Sankur Kundu"

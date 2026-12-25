@@ -15,6 +15,7 @@ New bugs, reported upstream:
 | GROMACS 2026.4 (and 2023.3) | `coulombtype = Ewald` ignores the box tilt in the reciprocal sum, so energies and forces are wrong in triclinic boxes (up to 55 % in forces) and change when the system is translated. Tested fix included. | [gromacs#5872](https://gitlab.com/gromacs/gromacs/-/work_items/5872) |
 | LAMMPS develop | An atom one rounding step below a non-periodic upper boundary is lost (`change_box all triclinic`) or rejected (zero-tilt triclinic data file) because `Domain::x2lamda()` rounds its reduced coordinate to exactly 1.0. | [lammps#5409](https://github.com/lammps/lammps/issues/5409) |
 | PySCF 2.15.1 | Gamma-point FFTDF integrals crash with "buffer is too small for requested array" when the memory-based block size is smaller than the number of AOs; triggered by an equivalent, more skewed description of the same crystal. One-line fix included. | [pyscf#3756](https://github.com/pyscf/pyscf/issues/3756) |
+| EPA SWMM 5.2.4 | Three findings from the [simulation certification](https://github.com/Shakhtar-Sankur/simulation-certification), now checked nightly: a buffer overflow on the input path (`realpath()` into the 260-byte `InpDir`); rounded unit constants (same network up to 3.3 % apart in US vs SI units); a loose kinematic-wave tolerance (input order changes flows by up to 0.67 %). Tested fixes included. | [#253](https://github.com/USEPA/Stormwater-Management-Model/issues/253), [#254](https://github.com/USEPA/Stormwater-Management-Model/issues/254), [#255](https://github.com/USEPA/Stormwater-Management-Model/issues/255) |
 
 Known bugs it found again on its own (useful as a check that the method works):
 
@@ -36,9 +37,26 @@ Known bugs it found again on its own (useful as a check that the method works):
 
 ## Nightly watch
 
-A GitHub Actions workflow (`.github/workflows/nightly.yml`) runs every night at 20:23 UTC. It installs the latest conda-forge releases of LAMMPS, GROMACS (double precision), OpenMM and PySCF, tests a new batch of random systems in each (seeds come from the date, so any night can be re-run exactly), and publishes the results to the dashboard: **https://shakhtar-sankur.github.io/symmetry-hunter/**
+A GitHub Actions workflow (`.github/workflows/nightly.yml`) runs every night at 20:23 UTC. It installs the latest conda-forge releases of LAMMPS, GROMACS (double precision), OpenMM, PySCF and USGS MODFLOW 6, and EPA SWMM 5 from PyPI, tests a new batch of random systems in each (seeds come from the date, so any night can be re-run exactly), and publishes the results to the dashboard: **https://shakhtar-sankur.github.io/symmetry-hunter/**
 
 Every result is sorted into *known* (matches a bug already reported upstream), *clean*, or *needs review*. A needs-review result opens an issue in this repository with the seed and the saved inputs; it is reduced and checked by hand against the latest release before anything is reported upstream. Run it locally with `python watch/nightly.py CODE --scale 0.1`.
+
+## Physics certificates
+
+Every night the workflow also writes a **certificate** for each code: the release tested, how many random models, each physics rule with the largest deviation seen and its tolerance, the known upstream issues seen (with links), and how many results matched no known report. Verdicts are *pass*, *pass with known issues* or *findings under review*.
+
+Each certificate is signed with [Sigstore](https://www.sigstore.dev/) keyless signing inside GitHub Actions, so the signature proves it was produced by this repository's public `nightly.yml` workflow and has not been edited since. No private key exists that could be stolen or misused.
+
+- Certificates: **https://shakhtar-sankur.github.io/symmetry-hunter/certificates/**
+- Verify one:
+
+```
+cosign verify-blob swmm.json --bundle swmm.json.sigstore.json \
+  --certificate-identity-regexp 'https://github.com/Shakhtar-Sankur/symmetry-hunter/.github/workflows/nightly.yml@.*' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+MODFLOW 6 and SWMM 5 rules come from the [simulation-certification](https://github.com/Shakhtar-Sankur/simulation-certification) project: mirror, transpose, scaling, superposition, well, river, drain and package order or splitting, solver choice and water budget for MODFLOW; renaming, input order, US vs SI units and continuity for SWMM.
 
 ## What is tested
 
