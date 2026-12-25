@@ -1,0 +1,49 @@
+LAMMPS (13 Nov 2026 - Development - patch_13Nov2026-443-g7a663ca33)
+# two atoms, periodic box; only the box origin along z differs between the two runs
+units lj
+atom_style atomic
+boundary p p p
+variable zlo equal -16.352420867589821
+region box block 0 7.4323996799514145 0 7.4323996799514145 ${zlo} $(v_zlo+4.95493311996761) units box
+region box block 0 7.4323996799514145 0 7.4323996799514145 -16.3524208675898 $(v_zlo+4.95493311996761) units box
+region box block 0 7.4323996799514145 0 7.4323996799514145 -16.3524208675898 -11.397487747622189858 units box
+create_box 1 box
+Created orthogonal box = (0 0 -16.352421) to (7.4323997 7.4323997 -11.397488)
+  1 by 1 by 1 MPI processor grid
+mass 1 1.0
+create_atoms 1 single 2.547895380656799 3.829819467710941 $(v_zlo+4.954933119967609) units box
+create_atoms 1 single 2.547895380656799 3.829819467710941 -11.397487747622189858 units box
+Created 0 atoms
+  using box units in orthogonal box = (0 0 -16.352421) to (7.4323997 7.4323997 -11.397488)
+  create_atoms CPU = 0.000 seconds
+create_atoms 1 single 3.7593528081755996 2.3939016341851906 $(v_zlo+1.3695136060901913) units box
+create_atoms 1 single 3.7593528081755996 2.3939016341851906 -14.982907261499608609 units box
+Created 1 atoms
+  using box units in orthogonal box = (0 0 -16.352421) to (7.4323997 7.4323997 -11.397488)
+  create_atoms CPU = 0.000 seconds
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+thermo_style custom step pe
+thermo_modify norm no format float %.17g
+run 0 post no
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/verlet.cpp:60)
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 2.8
+  ghost atom cutoff = 2.8
+  binsize = 1.4, bins = 6 6 4
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 2.685 | 2.685 | 2.685 Mbytes
+   Step         PotEng    
+         0  0
+Loop time of 5.71e-07 on 1 procs for 0 steps with 1 atoms
+
+Total wall time: 0:00:00

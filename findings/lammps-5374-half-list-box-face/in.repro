@@ -1,0 +1,10 @@
+# usage: lmp -in in.repro -var data data.origin0   (then data.shifted)
+units lj
+atom_style atomic
+boundary p p p
+read_data ${data}
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+thermo_style custom step pe
+thermo_modify norm no format float %.17g
+run 0 post no

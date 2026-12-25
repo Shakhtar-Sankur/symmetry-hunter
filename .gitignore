@@ -1,0 +1,6 @@
+__pycache__/
+*.jsonl
+work/
+edgework/
+gmxwork/
+fepwork/

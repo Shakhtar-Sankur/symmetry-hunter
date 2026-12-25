@@ -1,0 +1,8 @@
+units lj
+atom_style atomic
+boundary p p f
+read_data data.tri0
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0
+run 0 post no
+print "ATOMS_AFTER_RUN $(atoms)"
