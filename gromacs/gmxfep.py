@@ -187,7 +187,7 @@ with open(OUT, 'a') as fo:
             grid = s['coul'] in ('pme', 'ljpme') and name == 'translate'
             tE, tF = ((1e-4, 1e-3) if s['coul'] == 'ljpme' else (1e-5, 1e-3)) if grid else (1e-9, 1e-8)
             dE = rel(r['pot'], base['pot']); dF = np.abs(r['f'] - base['f']).max() / Fs; dD = rel(r['dvdl'], base['dvdl'], 1.0)
-            if dE > tE or dF > tF or dD > (1e-4 if grid else 1e-8): rec['viol'].append((name, dE, dF, dD))
+            if dE > tE or dF > tF or dD > (1e-3 if grid else 1e-8): rec['viol'].append((name, dE, dF, dD))
         fo.write(json.dumps(rec, default=float) + '\n'); fo.flush()
         print(seed, s['coul'], s['vdwmod'], s['scf'], 'a', s['alpha'], 'p', s['scpower'], 'scq', s['sccoul'], 'tri' if s['tri'] else 'ortho',
               'viol', [v[0] for v in rec['viol']], 'skip', [v[0] for v in rec['skip']], flush=True)

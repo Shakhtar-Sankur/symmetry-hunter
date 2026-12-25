@@ -166,6 +166,7 @@ run 0 post no
 def run(dirn, inp, np_=1, timeout=120):
     os.makedirs(dirn, exist_ok=True); open(f'{dirn}/in.lmp', 'w').write(inp)
     cmd = ([LMP] if np_ == 1 else ['mpirun', '--allow-run-as-root', '--oversubscribe', '-np', str(np_), LMP]) + ['-in', 'in.lmp', '-log', 'log.lammps', '-screen', 'none', '-nocite']
+    if np_ > 1 and not shutil.which('mpirun'): return dict(err='INVALID-CONFIG: mpirun not available in this build')
     try: r = subprocess.run(cmd, cwd=dirn, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired: return dict(err='timeout')
     log = open(f'{dirn}/log.lammps').read() if os.path.exists(f'{dirn}/log.lammps') else ''

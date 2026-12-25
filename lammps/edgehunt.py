@@ -91,6 +91,7 @@ def variants(s):
 def run(d, inp, np_):
     os.makedirs(d, exist_ok=True); open(f'{d}/in.lmp', 'w').write(inp)
     cmd = ([LMP] if np_ == 1 else ['mpirun', '--allow-run-as-root', '--oversubscribe', '-np', str(np_), LMP]) + ['-in', 'in.lmp', '-log', 'log.lammps', '-screen', 'none', '-nocite']
+    if np_ > 1 and not shutil.which('mpirun'): return dict(err='mpirun not available')
     try: subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired: return dict(err='timeout')
     log = open(f'{d}/log.lammps').read() if os.path.exists(f'{d}/log.lammps') else ''

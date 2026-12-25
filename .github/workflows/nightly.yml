@@ -25,7 +25,7 @@ jobs:
       matrix:
         include:
           - code: lammps
-            pkgs: lammps numpy
+            pkgs: lammps=*=*mpi_openmpi* openmpi numpy
           - code: gromacs
             pkgs: gromacs=*=nompi_dblprec* numpy
           - code: openmm
@@ -55,7 +55,7 @@ jobs:
 
   publish:
     needs: hunt
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

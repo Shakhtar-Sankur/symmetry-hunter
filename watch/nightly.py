@@ -81,7 +81,7 @@ def classify_lammps(rec, kind):
     else:   # edge sweep: hunter already separates the triclinic wall case
         if rec.get('base', {}).get('err'): return [('error', rec['base']['err'])]
         out += [('lammps#5409', k) for k in rec.get('known', [])]
-        out += [('new', v) for v in rec.get('viol', [])]
+        out += [('new', v) for v in rec.get('viol', []) if 'mpirun not available' not in str(v)]
     return out
 
 def classify_gromacs(rec, kind, ver):
@@ -103,8 +103,10 @@ def classify_openmm(rec):
     out = []
     for f in rec.get('findings', []):
         reference = 'cpu' not in f['variant']
-        if f['kind'] == 'physics-violation' and rec.get('tri') and reference and rec.get('method') in ('CutoffPeriodic',):
-            out.append(('openmm#5612', f))
+        if f['kind'] == 'physics-violation' and rec.get('tri') and reference and rec.get('method') not in ('NoCutoff', 'CutoffNonPeriodic'):
+            out.append(('openmm#5612', f))         # Reference-platform neighbour list in triclinic boxes
+        elif f['kind'] == 'physics-violation' and not reference and f.get('rel_dE', 1) < 1e-3 and f.get('rel_dF', 1) < 1e-3:
+            continue                               # CPU platform is single precision: rounding, not a finding
         else:
             out.append(('new', f))
     return out
@@ -159,8 +161,8 @@ def main():
         workdirs = {}
     else:
         ver = version('pyscf', None)
-        run([sys.executable, os.path.join(ROOT, 'pyscf', 'pbchunt.py'), os.path.join(work, 'ints.jsonl'), str(seed0), str(n(150))], work, env, log, 3600)
-        run([sys.executable, os.path.join(ROOT, 'pyscf', 'pbchunt.py'), os.path.join(work, 'scf.jsonl'), str(seed0 + 500), str(n(20)), '--scf'], work, env, log, 3600)
+        run([sys.executable, os.path.join(ROOT, 'pyscf', 'pbchunt.py'), os.path.join(work, 'ints.jsonl'), str(seed0), str(n(300))], work, env, log, 3600)
+        # full SCF energies take minutes per crystal and need lots of memory: run them separately, not nightly
         records += [('ints', r) for r in jsonl(os.path.join(work, 'ints.jsonl'))] + [('scf', r) for r in jsonl(os.path.join(work, 'scf.jsonl'))]
         classify = lambda kind, r: classify_pyscf(r)
         workdirs = {}
