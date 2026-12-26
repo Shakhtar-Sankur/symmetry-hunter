@@ -7,7 +7,7 @@
 #   super   : 2x1x1 supercell -> extensive quantities double
 # Quantities: Ewald nuclear repulsion (energy_nuc), Gamma-point overlap / kinetic matrices
 # (pbc_intor, lattice sums), and optionally the RHF total energy (GTH pseudopotential, FFTDF).
-import json, sys, time
+import json, os, sys, time
 import numpy as np
 from pyscf.pbc import gto, scf
 from pyscf.pbc.tools import super_cell
@@ -16,6 +16,13 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else 'p.jsonl'
 SEED0 = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 NSYS = int(sys.argv[3]) if len(sys.argv) > 3 else 20
 DO_SCF = '--scf' in sys.argv
+
+# Some skewed (but equivalent) cells make PySCF ask for a huge FFT grid (10 GB for one cell on 26 Dec).
+# Cap the address space so that cell fails with MemoryError and is recorded as not run, instead of
+# exhausting the machine's memory and killing the whole job.
+import resource
+_cap = int(float(os.environ.get('SH_MEM_GB', '8')) * 2**30)
+resource.setrlimit(resource.RLIMIT_AS, (_cap, resource.getrlimit(resource.RLIMIT_AS)[1]))
 
 def rand_lattice(rng):
     L = rng.uniform(3.0, 5.5, 3)
