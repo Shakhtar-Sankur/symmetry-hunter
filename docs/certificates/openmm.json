@@ -3,7 +3,7 @@
  "code": "openmm",
  "did_not_run": 0,
  "field": "molecular dynamics",
- "issued_utc": "2026-12-26T01:37:35Z",
+ "issued_utc": "2026-12-26T04:25:58Z",
  "known_issues_seen": {
   "openmm#5612": {
    "report": "https://github.com/openmm/openmm/issues/5612",
@@ -14,9 +14,10 @@
  "models_tested": 200,
  "name": "OpenMM",
  "night": "2026-12-26",
+ "parallel_cases_not_run": 0,
  "release": "OpenMM 8.6.1",
  "rerun": "python watch/nightly.py openmm --date 2026-12-26",
- "results_sha256": "cc12fe4357d882203720fda4f1904d75a2465b22f498933e35dcdf5c78a45d76",
+ "results_sha256": "07c3720a9c8058d656400fcb7a4c92b6248ebc271b585219978104514e5026b2",
  "rules": [
   {
    "rule": "translation",
@@ -33,8 +34,8 @@
  ],
  "schema": "physics-certificate/0.1",
  "seeds_from": 10359000,
- "source_commit": "b8db71f439fe2ee88be2114da59fa71ac498c345",
+ "source_commit": "afec455d845af6ee4447e76418f7053d4bb22fb9",
  "unmatched_results": 12,
  "verdict": "FINDINGS UNDER REVIEW",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51869396326"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51887178725"
 }

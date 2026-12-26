@@ -1,0 +1,32 @@
+{
+ "clean": 299,
+ "code": "pyscf",
+ "did_not_run": 1,
+ "field": "quantum chemistry (periodic)",
+ "issued_utc": "2026-12-26T04:25:58Z",
+ "known_issues_seen": {},
+ "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
+ "models_tested": 300,
+ "name": "PySCF",
+ "night": "2026-12-26",
+ "parallel_cases_not_run": 0,
+ "release": "PySCF 2.15.1",
+ "rerun": "python watch/nightly.py pyscf --date 2026-12-26",
+ "results_sha256": "e5378631389cf61d85157b807e61c1f565a4bdd010eaa7a199eed683e6579352",
+ "rules": [
+  {
+   "rule": "equivalent cell",
+   "statement": "equivalent lattice vectors of the same crystal give the same integrals"
+  },
+  {
+   "rule": "translation",
+   "statement": "moving every atom leaves the integrals unchanged"
+  }
+ ],
+ "schema": "physics-certificate/0.1",
+ "seeds_from": 10359000,
+ "source_commit": "afec455d845af6ee4447e76418f7053d4bb22fb9",
+ "unmatched_results": 0,
+ "verdict": "PASS",
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51887178725"
+}
