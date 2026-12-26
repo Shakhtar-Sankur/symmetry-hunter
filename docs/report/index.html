@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Symmetry Hunter technical report</title>
+<style>
+@page{size:A4;margin:18mm 17mm 18mm 17mm}
+:root{--ink:#16181d;--mute:#5a6070;--rule:#d9dce3;--acc:#1d4ed8;--bg:#fff}
+body{font:10.4pt/1.5 "Charter","Georgia","Times New Roman",serif;color:var(--ink);background:var(--bg);max-width:780px;margin:24px auto;padding:0 16px}
+h1{font:600 21pt/1.2 "Helvetica Neue",Arial,sans-serif;margin:0 0 4px}
+h2{font:600 12.5pt/1.3 "Helvetica Neue",Arial,sans-serif;margin:20px 0 6px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+h3{font:600 10.8pt/1.3 "Helvetica Neue",Arial,sans-serif;margin:14px 0 4px}
+.meta{color:var(--mute);font:9.5pt/1.4 "Helvetica Neue",Arial,sans-serif;margin-bottom:12px}
+.abs{border-left:3px solid var(--acc);padding:6px 12px;background:#f5f7fb;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:9.2pt;line-height:1.35}
+th,td{border-bottom:1px solid var(--rule);padding:4px 6px;text-align:left;vertical-align:top}
+th{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:600;background:#f3f4f7}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+code{font:8.8pt/1.3 "SFMono-Regular",Menlo,Consolas,monospace;background:#f3f4f7;padding:0 3px;border-radius:2px}
+pre{font:8.6pt/1.4 "SFMono-Regular",Menlo,Consolas,monospace;background:#f3f4f7;padding:8px 10px;overflow-x:auto;border-radius:3px}
+a{color:var(--acc);text-decoration:none}
+.cap{color:var(--mute);font-size:9pt;margin-top:-4px}
+ol.refs{font-size:9pt;padding-left:18px}
+@media (max-width:600px){table{font-size:8.4pt}}
+</style></head><body>
+
+<h1>Symmetry Hunter: automatic physics-consistency testing of simulation codes</h1>
+<div class="meta">Sankur Kundu, Kolkata, India &middot; Technical report, version 1, 26 December 2026 &middot;
+Code and data: <a href="https://github.com/Shakhtar-Sankur/symmetry-hunter">github.com/Shakhtar-Sankur/symmetry-hunter</a> (MIT licence)</div>
+
+<div class="abs"><b>Abstract.</b> Scientific simulation codes are tested mostly against reference outputs, which only cover the
+cases someone thought to write down. Symmetry Hunter tests them against rules that physics guarantees for every input:
+translating the system, renumbering atoms, describing the same periodic box differently, or changing the number of threads
+or processes must not change energies or forces beyond rounding. It generates random systems, applies these transformations,
+and compares the results; where possible it also compares against an independent exact calculation. No reference data and no
+knowledge of the code's internals are needed. Applied to LAMMPS, GROMACS, OpenMM and PySCF, and through the companion
+simulation-certification project to USGS MODFLOW 6 and EPA SWMM 5, it has found new bugs reported to GROMACS, LAMMPS,
+PySCF and the US EPA, and found known bugs again on its own. Every night it tests the latest releases and publishes signed
+certificates. This report describes the method, the false-alarm controls, and how every result can be rerun.</div>
+
+<h2>1. The idea</h2>
+<p>A molecular dynamics or electronic-structure code computes an energy <i>E</i> and forces <i>F</i> for a configuration.
+Many transformations of the input describe the same physical system, so <i>E</i> and <i>F</i> must not change (or must change in a
+known way). Each one exercises a different part of the code:</p>
+<table>
+<tr><th>transformation</th><th>what must hold</th><th>code paths it exercises</th></tr>
+<tr><td>translate every atom by the same vector (with wrapping)</td><td><i>E</i>, <i>F</i> unchanged</td><td>periodic wrapping, cell lists, neighbour search near box faces</td></tr>
+<tr><td>move single atoms by whole lattice vectors</td><td>unchanged</td><td>image handling, atoms far outside the box</td></tr>
+<tr><td>renumber the atoms</td><td>unchanged, forces permuted</td><td>pair bookkeeping, exclusion lists, sorting</td></tr>
+<tr><td>equivalent box (orthogonal written as triclinic, a more skewed basis of the same lattice)</td><td>unchanged</td><td>triclinic code paths, reciprocal sums</td></tr>
+<tr><td>threads, MPI ranks, processor grids, domain decomposition</td><td>unchanged to rounding</td><td>parallel communication, ghost atoms, reductions</td></tr>
+<tr><td>neighbour-list settings, Newton's third law on/off, platforms</td><td>unchanged</td><td>alternative kernels for the same model</td></tr>
+<tr><td>independent exact calculation (brute-force image sums, independent Ewald sum)</td><td>agreement to its accuracy</td><td>the model itself, not only its consistency</td></tr>
+</table>
+<p>Random inputs matter: bugs live in corners that hand-written tests rarely reach, such as an atom one rounding step from a
+box face, a strongly tilted box, or an unusual combination of methods. Seeds are derived from the date, so any night can be
+rerun exactly.</p>
+
+<h2>2. Method</h2>
+<h3>2.1 Random systems</h3>
+<p>Each hunter draws a random periodic system: box shape (orthogonal or triclinic, within each code's documented limits),
+particle count, positions with a minimum distance, charges with zero net charge, Lennard-Jones or many-body parameters, and
+optionally bonded terms. A fraction of atoms is placed exactly on box faces. For LAMMPS a dedicated edge hunter places atoms on,
+and one floating-point step beside, every box face and processor split plane.</p>
+<h3>2.2 Tolerances</h3>
+<p>Exact symmetries are tested at rounding level for double-precision codes (relative 1e-9 in energy, 1e-7 in force for GROMACS
+double precision). Single-precision platforms use 1e-4. Methods that are only approximately invariant use the tolerance of the
+approximation: a particle-mesh Ewald (PME) grid moves with the box, not with the atoms, so translation changes PME energies at
+the level of the grid error, not of rounding.</p>
+<h3>2.3 Classification</h3>
+<p>Each result is sorted into <i>clean</i>, <i>known</i> (matches a bug already reported upstream, with a rule that says why),
+<i>did not run</i> (the code refused a legal input or a parallel case could not be launched, counted separately and never as a
+finding) or <i>needs review</i>. A result that needs review is never reported upstream directly: it is reproduced, reduced to a
+minimal input, checked on the latest release and searched for in the project's tracker first.</p>
+<h3>2.4 False-alarm control</h3>
+<p>A finder is only useful if its alarms can be trusted. Two checks were added after the 26 December 2026 run flagged 16
+results, all of which turned out to be false alarms:</p>
+<p><b>Grid refinement for PME.</b> Four GROMACS results were PME translation cases just above the 1e-5 tolerance. Rerunning
+them on finer grids shows the deviation vanishing as the grid is refined, which a bug would not do:</p>
+<table>
+<tr><th>Fourier grid spacing (nm)</th><th class="n">seed 10359019, PME, triclinic</th><th class="n">seed 10359027, LJ-PME</th></tr>
+<tr><td>0.10 (nightly setting)</td><td class="n">5.8e-5</td><td class="n">2.0e-5</td></tr>
+<tr><td>0.07</td><td class="n">1.2e-6</td><td class="n">1.9e-6</td></tr>
+<tr><td>0.05</td><td class="n">1.7e-8</td><td class="n">5.1e-8</td></tr>
+<tr><td>0.035</td><td class="n">1.6e-8</td><td class="n">6.2e-9</td></tr>
+</table>
+<p class="cap">Relative energy change under translation, GROMACS double precision. The hunter now repeats any failing PME
+translation case at 0.05 nm and reports it only if it still fails (1e-6 energy, 1e-4 force).</p>
+<p><b>Exact reference for OpenMM.</b> Twelve OpenMM results were CPU-platform energies disagreeing with the base energy in
+triclinic boxes. A brute-force image sum decides which side is wrong:</p>
+<table>
+<tr><th>seed</th><th class="n">exact</th><th class="n">CPU platform</th><th class="n">Reference platform</th></tr>
+<tr><td>10359052</td><td class="n">&minus;57.30833</td><td class="n">&minus;57.30832</td><td class="n">&minus;57.62417</td></tr>
+<tr><td>10359070</td><td class="n">86.96721</td><td class="n">86.96719</td><td class="n">87.40820</td></tr>
+<tr><td>10359096</td><td class="n">&minus;255.93281</td><td class="n">&minus;255.93273</td><td class="n">&minus;258.93514</td></tr>
+</table>
+<p class="cap">Energies in kJ/mol, reaction-field cutoff, no dispersion correction. The CPU platform agrees with the exact sum to
+about 1e-6; the Reference platform, which supplies the base energy, does not. This is the known Reference-platform bug
+(openmm#5612) appearing in the base. The classifier now attributes such results to it when every flagged CPU result agrees
+with the others but not with the base; genuine CPU disagreements are still reported.</p>
+
+<h2>3. Codes tested</h2>
+<table>
+<tr><th>code</th><th>field</th><th>what is varied</th></tr>
+<tr><td>LAMMPS</td><td>molecular dynamics</td><td>22 pair styles (Lennard-Jones family, Coulomb cut/DSF/Wolf, Ewald, PPPM, Buckingham, Born, Morse, Yukawa, Mie, EAM, Stillinger-Weber, Tersoff), molecules, orthogonal and triclinic boxes; translation, renumbering, box origin, axis permutation, triclinic conversion, 1&ndash;4 MPI ranks, threads, newton on/off, neighbour settings; edge placement</td></tr>
+<tr><td>GROMACS (double)</td><td>molecular dynamics</td><td>Lennard-Jones variants, reaction field, PME, Ewald, LJ-PME; translation, renumbering, lattice shifts, threads, domain decomposition; exact brute-force Lennard-Jones; free-energy checks (state swap, endpoints, dV/d&lambda; against finite differences)</td></tr>
+<tr><td>OpenMM</td><td>molecular dynamics</td><td>cutoff, Ewald, PME, LJ-PME, no cutoff; Reference and CPU platforms; exact image sums</td></tr>
+<tr><td>PySCF</td><td>periodic quantum chemistry</td><td>equivalent (more skewed) cells of the same crystal, translation, 3D and 2D cells, SCF checks</td></tr>
+<tr><td>MODFLOW 6 (USGS)</td><td>groundwater flow</td><td>mirror, transpose, scaling, superposition, package order and splitting, solver choice, water budget</td></tr>
+<tr><td>SWMM 5 (EPA)</td><td>urban drainage</td><td>renaming, input order, US vs SI units, continuity</td></tr>
+</table>
+
+<h2>4. Findings</h2>
+<h3>4.1 New bugs reported upstream</h3>
+<table>
+<tr><th>code</th><th>bug</th><th>report</th></tr>
+<tr><td>GROMACS 2026.4 and 2023.3</td><td><code>coulombtype = Ewald</code> ignores the box tilt in the reciprocal sum: energies and forces are wrong in triclinic boxes (forces by up to 55%) and change under translation. Tested fix included.</td><td><a href="https://gitlab.com/gromacs/gromacs/-/work_items/5872">gromacs#5872</a></td></tr>
+<tr><td>LAMMPS develop</td><td>An atom one rounding step below a non-periodic upper boundary is lost or rejected, because the reduced coordinate is rounded to exactly 1.0.</td><td><a href="https://github.com/lammps/lammps/issues/5409">lammps#5409</a></td></tr>
+<tr><td>PySCF 2.15.1</td><td>Gamma-point FFTDF integrals crash ("buffer is too small") when the memory-based block size is smaller than the number of orbitals; triggered by an equivalent, more skewed cell. One-line fix included.</td><td><a href="https://github.com/pyscf/pyscf/issues/3756">pyscf#3756</a></td></tr>
+<tr><td>EPA SWMM 5.2.4</td><td>Buffer overflow on the input path; rounded unit constants (same network up to 3.3% apart in US and SI units); loose kinematic-wave tolerance (input order changes flows by up to 0.67%). Tested fixes included.</td><td><a href="https://github.com/USEPA/Stormwater-Management-Model/issues/253">#253</a>, <a href="https://github.com/USEPA/Stormwater-Management-Model/issues/254">#254</a>, <a href="https://github.com/USEPA/Stormwater-Management-Model/issues/255">#255</a></td></tr>
+</table>
+<p>All four were reported upstream; at the time of writing they are open reports, not confirmed fixes.</p>
+<h3>4.2 Known bugs found again</h3>
+<p>The method rediscovered, without being told about them, LAMMPS#5374 (half neighbour list near a box face), OpenMM#5612
+(Reference platform in triclinic boxes), GROMACS#5716 (LJ-PME free energy) and GROMACS#5002 (crash with an atom far outside
+a triclinic box). Rediscovery is a check that the method finds real problems.</p>
+<h3>4.3 Nightly run of 26 December 2026</h3>
+<table>
+<tr><th>code and release</th><th class="n">random models</th><th class="n">clean</th><th class="n">did not run</th><th>known issues seen</th><th>verdict</th></tr>
+<tr><td>LAMMPS 22 Jul 2025 Update 6</td><td class="n">160</td><td class="n">129</td><td class="n">11</td><td>lammps#5374, #5409</td><td>pass with known issues</td></tr>
+<tr><td>GROMACS 2026.3 (double)</td><td class="n">75</td><td class="n">66</td><td class="n">0</td><td>gromacs#5716, #5872</td><td>4 unmatched: grid error (&sect;2.4)</td></tr>
+<tr><td>OpenMM 8.6.1</td><td class="n">200</td><td class="n">192</td><td class="n">0</td><td>openmm#5612</td><td>12 unmatched: openmm#5612 (&sect;2.4)</td></tr>
+<tr><td>PySCF 2.15.1</td><td class="n">300</td><td class="n">299</td><td class="n">1</td><td>none</td><td>pass</td></tr>
+<tr><td>MODFLOW 6.8.2</td><td class="n">160</td><td class="n">153</td><td class="n">7</td><td>none</td><td>pass</td></tr>
+<tr><td>SWMM 5.2.4</td><td class="n">40</td><td class="n">10</td><td class="n">0</td><td>swmm#254, #255</td><td>pass with known issues</td></tr>
+</table>
+<p class="cap">"Did not run" counts models a code refused (for example a random groundwater model with no steady solution) and is
+never counted as a finding. The two GROMACS and OpenMM rows were reviewed by hand; the hunters were changed so that these
+cases are classified correctly from the next run.</p>
+
+<h2>5. Certificates</h2>
+<p>Each night the workflow writes a certificate per code: release tested, number of random models, each rule with its tolerance,
+the known upstream issues seen (with links), the number of results matching no known report, the exact command to rerun the night,
+and a SHA-256 of the raw results. Certificates are signed with Sigstore keyless signing inside GitHub Actions, so a signature
+proves the certificate was produced by the repository's public workflow and has not been edited since; no private key exists.</p>
+<pre>cosign verify-blob lammps.json --bundle lammps.json.sigstore.json \
+  --certificate-identity-regexp 'https://github.com/Shakhtar-Sankur/symmetry-hunter/.github/workflows/nightly.yml@.*' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com</pre>
+
+<h2>6. Limits</h2>
+<ul>
+<li>A consistency test cannot see an error that is itself consistent: a wrong formula applied the same way in every
+transformation passes. Exact references (brute-force sums) cover part of this for the simplest models only.</li>
+<li>Tolerances are set per method; too loose hides small bugs, too tight produces alarms. PME and other grid methods are
+tested at their grid accuracy, with the refinement check in &sect;2.4.</li>
+<li>Systems are small (tens to a few hundred atoms) to keep thousands of runs affordable; size-dependent bugs need larger runs.</li>
+<li>GPU platforms are not tested in the nightly run (no GPU runner).</li>
+</ul>
+
+<h2>7. Reproducing</h2>
+<pre>python watch/nightly.py lammps --date 2026-12-26          # rerun a night exactly
+GMX=gmx_d python3 gromacs/gmxhunt.py g.jsonl 10359019 1   # one GROMACS seed
+python3 openmm/ommexact.py 10359052 10359070 10359096     # exact OpenMM image sums</pre>
+<p>Every reported bug has a minimal reproducer in <code>findings/</code>.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>GROMACS issue 5872, <a href="https://gitlab.com/gromacs/gromacs/-/work_items/5872">gitlab.com/gromacs/gromacs/-/work_items/5872</a>.</li>
+<li>LAMMPS issues 5374 and 5409, <a href="https://github.com/lammps/lammps/issues/5409">github.com/lammps/lammps/issues/5409</a>.</li>
+<li>PySCF issue 3756, <a href="https://github.com/pyscf/pyscf/issues/3756">github.com/pyscf/pyscf/issues/3756</a>.</li>
+<li>OpenMM issue 5612, <a href="https://github.com/openmm/openmm/issues/5612">github.com/openmm/openmm/issues/5612</a>.</li>
+<li>EPA SWMM issues 253&ndash;255, <a href="https://github.com/USEPA/Stormwater-Management-Model/issues/253">github.com/USEPA/Stormwater-Management-Model/issues</a>.</li>
+<li>Sigstore, <a href="https://www.sigstore.dev/">sigstore.dev</a>.</li>
+</ol>
+</body></html>

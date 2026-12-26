@@ -6,6 +6,8 @@ Physics gives every simulation rules that must hold exactly: moving the whole sy
 
 It needs no reference data and no knowledge of the code's internals, so it finds bugs in corners that ordinary tests do not reach: atoms one rounding step from a box face, tilted (triclinic) boxes, rarely used method combinations.
 
+**Technical report:** [PDF](docs/report/symmetry-hunter-report.pdf) · [web](https://shakhtar-sankur.github.io/symmetry-hunter/report/) (method, false-alarm controls, findings, how to rerun everything).
+
 ## Findings
 
 New bugs, reported upstream:
