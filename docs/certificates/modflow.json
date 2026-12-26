@@ -1,46 +1,46 @@
 {
- "clean": 46,
+ "clean": 153,
  "code": "modflow",
- "did_not_run": 2,
+ "did_not_run": 7,
  "field": "groundwater flow",
- "issued_utc": "2026-12-25T18:04:58Z",
+ "issued_utc": "2026-12-26T01:37:35Z",
  "known_issues_seen": {},
  "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
- "models_tested": 48,
+ "models_tested": 160,
  "name": "MODFLOW 6 (USGS)",
- "night": "2026-12-25",
+ "night": "2026-12-26",
  "release": "MODFLOW 6 6.8.2",
- "rerun": "python watch/nightly.py modflow --date 2026-12-25",
- "results_sha256": "35d109edae5b3916bba8770063bac5ad13d96bc70c23eba4417a7f8e5cbfa27f",
+ "rerun": "python watch/nightly.py modflow --date 2026-12-26",
+ "results_sha256": "f56f0e97f528bdb47d78f5d4e52d65da7037b3644248e688a767624a2d950a2f",
  "rules": [
   {
    "holds": true,
-   "largest_deviation": 1.6438864469383254e-11,
-   "models": 46,
+   "largest_deviation": 2.1659589442405697e-11,
+   "models": 153,
    "rule": "mirror",
    "statement": "mirrored model gives mirrored heads",
    "tolerance": 1e-07
   },
   {
    "holds": true,
-   "largest_deviation": 6.212103304368904e-13,
-   "models": 46,
+   "largest_deviation": 1.417253198091274e-12,
+   "models": 153,
    "rule": "transpose",
    "statement": "rows and columns swapped gives transposed heads",
    "tolerance": 1e-07
   },
   {
    "holds": true,
-   "largest_deviation": 7.802880504949285e-12,
-   "models": 30,
+   "largest_deviation": 1.1023275647312843e-11,
+   "models": 100,
    "rule": "scaling",
    "statement": "every stress and fixed head times c gives heads times c (confined models)",
    "tolerance": 1e-07
   },
   {
    "holds": true,
-   "largest_deviation": 6.975405902690093e-12,
-   "models": 30,
+   "largest_deviation": 1.686076087502338e-11,
+   "models": 100,
    "rule": "superposition",
    "statement": "h(A+B) = h(A) + h(B) - h(0) (confined models)",
    "tolerance": 1e-07
@@ -48,7 +48,7 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 23,
+   "models": 85,
    "rule": "well order",
    "statement": "wells listed in another order give identical heads",
    "tolerance": 1e-07
@@ -56,7 +56,7 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 30,
+   "models": 100,
    "rule": "well split",
    "statement": "a well split into two halves in one cell gives identical heads",
    "tolerance": 1e-07
@@ -64,15 +64,15 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 16,
+   "models": 53,
    "rule": "river order",
    "statement": "river cells listed in another order give identical heads (water-table models)",
    "tolerance": 1e-06
   },
   {
    "holds": true,
-   "largest_deviation": 1.700067884958949e-13,
-   "models": 16,
+   "largest_deviation": 4.643836526497569e-13,
+   "models": 53,
    "rule": "drain split",
    "statement": "a drain split into two half-conductance drains gives identical heads",
    "tolerance": 1e-06
@@ -80,15 +80,15 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 16,
+   "models": 53,
    "rule": "package split",
    "statement": "rivers split across two packages give identical heads",
    "tolerance": 1e-06
   },
   {
    "holds": true,
-   "largest_deviation": 1.1626990197985819e-11,
-   "models": 46,
+   "largest_deviation": 2.2632059674414473e-11,
+   "models": 153,
    "rule": "solver",
    "statement": "another linear solver or preconditioner gives the same heads to tolerance",
    "tolerance": 1e-06
@@ -96,16 +96,16 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 46,
+   "models": 153,
    "rule": "water budget",
    "statement": "the program's own water budget closes (percent discrepancy)",
    "tolerance": 0.0001
   }
  ],
  "schema": "physics-certificate/0.1",
- "seeds_from": 10358000,
- "source_commit": "2d68f7e1d43629191f8f281a8d379bb7c04c1b69",
+ "seeds_from": 10359000,
+ "source_commit": "b8db71f439fe2ee88be2114da59fa71ac498c345",
  "unmatched_results": 0,
  "verdict": "PASS",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51826232854"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51869396326"
 }

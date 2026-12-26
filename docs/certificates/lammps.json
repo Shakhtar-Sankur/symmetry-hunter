@@ -1,0 +1,52 @@
+{
+ "clean": 0,
+ "code": "lammps",
+ "did_not_run": 11,
+ "field": "molecular dynamics",
+ "issued_utc": "2026-12-26T01:37:35Z",
+ "known_issues_seen": {
+  "lammps#5374": {
+   "report": "https://github.com/lammps/lammps/issues/5374",
+   "results": 9
+  },
+  "lammps#5409": {
+   "report": "https://github.com/lammps/lammps/issues/5409",
+   "results": 97
+  }
+ },
+ "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
+ "models_tested": 160,
+ "name": "LAMMPS",
+ "night": "2026-12-26",
+ "release": "LAMMPS 22 Jul 2025 - Update 6",
+ "rerun": "python watch/nightly.py lammps --date 2026-12-26",
+ "results_sha256": "fce0c862124147fb732d7e94283e6f7d4b02adeab801e038a49132325f577fbe",
+ "rules": [
+  {
+   "rule": "translation",
+   "statement": "moving every atom by the same vector leaves energy and forces unchanged"
+  },
+  {
+   "rule": "renumbering",
+   "statement": "renumbering the atoms leaves every per-atom result unchanged"
+  },
+  {
+   "rule": "equivalent box",
+   "statement": "an orthogonal box written as a triclinic box with zero tilt gives the same result"
+  },
+  {
+   "rule": "box moved",
+   "statement": "shifting the whole periodic box leaves the physics unchanged"
+  },
+  {
+   "rule": "ranks and threads",
+   "statement": "other MPI rank counts give the same result to rounding"
+  }
+ ],
+ "schema": "physics-certificate/0.1",
+ "seeds_from": 10359000,
+ "source_commit": "b8db71f439fe2ee88be2114da59fa71ac498c345",
+ "unmatched_results": 907,
+ "verdict": "FINDINGS UNDER REVIEW",
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51869396326"
+}

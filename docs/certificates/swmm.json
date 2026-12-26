@@ -1,64 +1,64 @@
 {
- "clean": 3,
+ "clean": 10,
  "code": "swmm",
  "did_not_run": 0,
  "field": "urban drainage and storm water",
- "issued_utc": "2026-12-25T18:04:58Z",
+ "issued_utc": "2026-12-26T01:37:35Z",
  "known_issues_seen": {
   "swmm#254": {
    "report": "https://github.com/USEPA/Stormwater-Management-Model/issues/254",
-   "results": 9
+   "results": 30
   },
   "swmm#255": {
    "report": "https://github.com/USEPA/Stormwater-Management-Model/issues/255",
-   "results": 1
+   "results": 8
   }
  },
  "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
- "models_tested": 12,
+ "models_tested": 40,
  "name": "SWMM 5 (EPA)",
- "night": "2026-12-25",
+ "night": "2026-12-26",
  "release": "SWMM 5.2.4",
- "rerun": "python watch/nightly.py swmm --date 2026-12-25",
- "results_sha256": "4929dd2fd170008aba950b4f7f7e928339e578ad9a6b4d293d933888be96b30c",
+ "rerun": "python watch/nightly.py swmm --date 2026-12-26",
+ "results_sha256": "cbb0382cb062979063df25a7e3d6f8c4c0f532318d5fbef8301cf48df4b87696",
  "rules": [
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 12,
+   "models": 40,
    "rule": "renaming",
    "statement": "renaming every node, link and subcatchment gives bit-identical results",
    "tolerance": 0.0
   },
   {
    "holds": false,
-   "largest_deviation": 0.0026502821470586043,
-   "models": 12,
+   "largest_deviation": 0.007660039186744407,
+   "models": 40,
    "rule": "input order",
    "statement": "listing every section in another order gives the same flows",
    "tolerance": 1e-06
   },
   {
    "holds": false,
-   "largest_deviation": 0.01158439332544616,
-   "models": 12,
+   "largest_deviation": 0.015197991311865888,
+   "models": 40,
    "rule": "units",
    "statement": "the same network in US and SI units gives the same flows after conversion",
    "tolerance": 0.0001
   },
   {
    "holds": null,
-   "largest_deviation": 0.87,
-   "models": 12,
+   "largest_deviation": 4.808,
+   "models": 40,
    "rule": "continuity",
    "statement": "the program's own runoff and routing continuity error, percent (reported, not a pass/fail rule)",
    "tolerance": null
   }
  ],
  "schema": "physics-certificate/0.1",
- "seeds_from": 10358000,
- "source_commit": "2d68f7e1d43629191f8f281a8d379bb7c04c1b69",
+ "seeds_from": 10359000,
+ "source_commit": "b8db71f439fe2ee88be2114da59fa71ac498c345",
  "unmatched_results": 0,
  "verdict": "PASS WITH KNOWN ISSUES",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51826232854"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51869396326"
 }
