@@ -48,8 +48,13 @@ def main(dirs):
             lines.append(f"- **{NAMES[r['code']]}** ({r['version']}), {item['kind']} seed {item['seed']}: `{json.dumps(item['detail'], default=str)[:300]}`")
     md = ''
     if lines:
+        shown, size = [], 0
+        for l in lines:                                  # GitHub issues hold at most 65,536 characters
+            if len(shown) >= 100 or size + len(l) > 50000: break
+            shown.append(l); size += len(l) + 1
+        more = f"\n- ... and {len(lines) - len(shown)} more (full list in the run's `results-*` artifacts)" if len(shown) < len(lines) else ''
         md = (f"Nightly run {new_runs[0]['date']} found {len(lines)} result(s) that do not match a known report.\n\n"
-              + '\n'.join(lines) + "\n\nInputs are in the run's `repro-*` artifacts. Each needs to be reduced and checked by hand "
+              + '\n'.join(shown) + more + "\n\nInputs are in the run's `repro-*` artifacts. Each needs to be reduced and checked by hand "
               "against the latest release before anything is reported upstream.\n")
     open(os.path.join(ROOT, 'new_findings.md'), 'w').write(md)
     write_page(hist)

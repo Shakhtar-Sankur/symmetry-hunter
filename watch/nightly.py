@@ -219,16 +219,19 @@ def main():
         workdirs = {}
 
     summary = dict(code=a.code, date=a.date, version=ver, seeds_from=seed0, systems=len(records), clean=0,
-                   errors=0, known={}, new=[], minutes=None)
+                   errors=0, parallel_not_run=0, known={}, new=[], minutes=None)
     for kind, r in records:
         labels = classify(kind, r)
+        if r.get('mpi_not_run'):
+            summary['parallel_not_run'] += 1       # some multi-process cases could not be launched on this machine
+            if not labels: summary['errors'] += 1; continue   # not fully tested, so not counted as clean
         if not labels: summary['clean'] += 1; continue
         if all(l == 'error' for l, _ in labels): summary['errors'] += 1; continue
         for l, detail in labels:
             if l in KNOWN: summary['known'][l] = summary['known'].get(l, 0) + 1
             elif l == 'new':
                 item = dict(kind=kind, seed=r.get('seed'), detail=detail,
-                            system={k: v for k, v in r.items() if k not in ('findings', 'viol', 'known', 'skip', 'box')})
+                            system={k: v for k, v in r.items() if k not in ('findings', 'viol', 'known', 'skip', 'box', 'mpi_not_run')})
                 summary['new'].append(item)
                 src = os.path.join(workdirs.get(kind, ''), str(r.get('seed')))
                 if workdirs.get(kind) and os.path.isdir(src):

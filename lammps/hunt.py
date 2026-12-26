@@ -46,10 +46,12 @@ def one(seed, keep=False):
         out[name] = dict(pe=r['pe'], F=F, PA=PA, D=D)
     b = out.get('base')
     if b is None or 'err' in b: return dict(seed=seed, style=sysd['style'], status='base-failed', err=b.get('err') if b else None)
+    mpi_not_run = []
     escale = np.abs(b['PA']).sum() + 1e-12; fscale = np.abs(b['F']).max() + 1e-12
     for name, r in out.items():
         if name == 'base': continue
         if 'err' in r:
+            if r['err'].startswith('MPI-LAUNCH'): mpi_not_run.append(name); continue   # mpirun failed: case did not run
             if 'requires newton' in r['err'] or 'requires a half' in r['err'] or 'INVALID-CONFIG' in r['err']: continue   # documented restriction / invalid test
             findings.append(dict(variant=name, kind='error-only-in-variant', msg=r['err'])); continue
         dE = abs(r['PA'].sum() - b['PA'].sum()) / escale; dF = np.abs(r['F'] - b['F']).max() / fscale
@@ -59,7 +61,7 @@ def one(seed, keep=False):
             findings.append(dict(variant=name, kind='physics-violation', rel_dE=dE, rel_dF=dF, rel_dD=dD, worst_atom=worst,
                                  worst_pos=sysd['x'][worst].tolist(), pe_base=b['pe'], pe_var=r['pe']))
     if not keep and not findings: shutil.rmtree(base_dir, ignore_errors=True)
-    return dict(seed=seed, style=sysd['style'], N=N, L=[float(v) for v in L], boundary=sysd['boundary'], nt=sysd['nt'], dyn=sysd['dyn'], tri=sysd.get('tri'), mol=bool(sysd.get('topo')), status='ok', findings=findings)
+    return dict(seed=seed, style=sysd['style'], N=N, L=[float(v) for v in L], boundary=sysd['boundary'], nt=sysd['nt'], dyn=sysd['dyn'], tri=sysd.get('tri'), mol=bool(sysd.get('topo')), status='ok', findings=findings, mpi_not_run=mpi_not_run)
 if __name__ == '__main__':
     a, b = int(sys.argv[1]), int(sys.argv[2]); outf = sys.argv[3] if len(sys.argv) > 3 else 'results.jsonl'
     for seed in range(a, b):

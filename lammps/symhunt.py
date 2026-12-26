@@ -170,6 +170,9 @@ def run(dirn, inp, np_=1, timeout=120):
     try: r = subprocess.run(cmd, cwd=dirn, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired: return dict(err='timeout')
     log = open(f'{dirn}/log.lammps').read() if os.path.exists(f'{dirn}/log.lammps') else ''
+    if np_ > 1 and r.returncode != 0 and 'ERROR' not in log:
+        # mpirun itself failed (no LAMMPS error in the log): the case did not run, it is not a result
+        return dict(err='MPI-LAUNCH: ' + ' '.join((r.stderr or '').split())[:400])
     if 'ERROR' in log or r.returncode != 0 or not os.path.exists(f'{dirn}/forces.dump'):
         line = next((l for l in log.splitlines() if 'ERROR' in l), (r.stderr or '')[-300:])
         return dict(err=line.strip()[:300])

@@ -87,10 +87,13 @@ def certificate(r):
     known = {k: dict(results=n, report=r.get('known_links', {}).get(k)) for k, n in sorted(r.get('known', {}).items())}
     new = len(r.get('new', []))
     verdict = 'FINDINGS UNDER REVIEW' if new else ('PASS WITH KNOWN ISSUES' if known else 'PASS')
+    if r['systems'] == 0 or r['errors'] * 2 > r['systems']:
+        verdict = 'INCOMPLETE RUN'                       # most models could not be run: no verdict on the code itself
     run = os.environ.get('GITHUB_RUN_ID')
     return dict(schema=SCHEMA, code=code, name=NAMES[code], field=FIELD[code], release=r.get('version'), night=r['date'],
                 issued_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-                models_tested=r['systems'], clean=r['clean'], did_not_run=r['errors'], seeds_from=r.get('seeds_from'),
+                models_tested=r['systems'], clean=r['clean'], did_not_run=r['errors'],
+                parallel_cases_not_run=r.get('parallel_not_run', 0), seeds_from=r.get('seeds_from'),
                 verdict=verdict, unmatched_results=new, known_issues_seen=known, rules=rules,
                 method=f'{REPO}#readme', rerun=f'python watch/nightly.py {code} --date {r["date"]}',
                 workflow_run=f'{REPO}/actions/runs/{run}' if run else None,
@@ -98,7 +101,7 @@ def certificate(r):
                 results_sha256=hashlib.sha256(canon(r)).hexdigest())
 
 def badge(c):
-    col = {'PASS': '#1f7a4d', 'PASS WITH KNOWN ISSUES': '#9a6b00', 'FINDINGS UNDER REVIEW': '#a1321f'}[c['verdict']]
+    col = {'PASS': '#1f7a4d', 'PASS WITH KNOWN ISSUES': '#9a6b00', 'FINDINGS UNDER REVIEW': '#a1321f', 'INCOMPLETE RUN': '#5b6470'}[c['verdict']]
     left, right = c['name'].split(' (')[0], c['verdict'].lower().replace(' with known issues', ' · known issues')
     lw, rw = 10 + 7.6 * len(left), 12 + 6.9 * len(right)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lw + rw:.0f}" height="20" role="img" aria-label="{html.escape(left)}: {html.escape(right)}">'
@@ -116,10 +119,10 @@ def page(certs):
             ok = {True: '<span class="ok">holds</span>', False: '<span class="bad">exceeded</span>', None: ''}[x.get('holds')]
             rows.append(f'<tr><td><b>{e(x["rule"])}</b><div class="muted small">{e(x["statement"])}</div></td><td class="num">{x.get("models", "")}</td><td class="num">{dev}</td><td class="num">{tol}</td><td>{ok}</td></tr>')
         known = ''.join(f'<li><a href="{e(v["report"] or "#")}">{e(k)}</a>: {v["results"]} result(s)</li>' for k, v in c['known_issues_seen'].items()) or '<li>none</li>'
-        cls = {'PASS': 'ok', 'PASS WITH KNOWN ISSUES': 'warn', 'FINDINGS UNDER REVIEW': 'bad'}[c['verdict']]
+        cls = {'PASS': 'ok', 'PASS WITH KNOWN ISSUES': 'warn', 'FINDINGS UNDER REVIEW': 'bad', 'INCOMPLETE RUN': 'warn'}[c['verdict']]
         cards.append(f'''<section class="card" id="{c["code"]}"><div class="hd"><div><h2>{e(c["name"])}</h2><div class="muted small">{e(c["field"])} · {e(c["release"] or "?")} · night of {e(c["night"])}</div></div>
 <div class="verdict {cls}">{e(c["verdict"])}</div></div>
-<p>{c["models_tested"]} random models tested, {c["clean"]} clean, {c["did_not_run"]} did not run, {c["unmatched_results"]} result(s) matching no known report.</p>
+<p>{c["models_tested"]} random models tested, {c["clean"]} clean, {c["did_not_run"]} did not run, {c["unmatched_results"]} result(s) matching no known report.{f' Multi-process cases could not be launched for {c["parallel_cases_not_run"]} model(s) on this run.' if c.get("parallel_cases_not_run") else ''}</p>
 <div class="wrap"><table><thead><tr><th>Rule</th><th class="num">Models</th><th class="num">Largest deviation</th><th class="num">Tolerance</th><th></th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p class="small"><b>Known upstream issues seen:</b></p><ul class="small">{known}</ul>
 <p class="small"><a href="{c["code"]}.json">certificate (JSON)</a> · <a href="{c["code"]}.json.sigstore.json">Sigstore signature</a> · <img src="{c["code"]}.svg" alt="badge" style="vertical-align:middle"></p></section>''')

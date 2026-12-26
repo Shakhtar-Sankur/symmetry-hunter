@@ -92,11 +92,13 @@ def run(d, inp, np_):
     os.makedirs(d, exist_ok=True); open(f'{d}/in.lmp', 'w').write(inp)
     cmd = ([LMP] if np_ == 1 else ['mpirun', '--allow-run-as-root', '--oversubscribe', '-np', str(np_), LMP]) + ['-in', 'in.lmp', '-log', 'log.lammps', '-screen', 'none', '-nocite']
     if np_ > 1 and not shutil.which('mpirun'): return dict(err='mpirun not available')
-    try: subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=120)
+    try: p = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired: return dict(err='timeout')
     log = open(f'{d}/log.lammps').read() if os.path.exists(f'{d}/log.lammps') else ''
     e = next((l.strip() for l in log.splitlines() if 'ERROR' in l), None)
     if e: return dict(err=e[:200])
+    if np_ > 1 and p.returncode != 0:            # mpirun itself failed: the case did not run
+        return dict(err='MPI-LAUNCH: ' + ' '.join((p.stderr or '').split())[:400])
     th = [l.split() for l in log.splitlines() if len(l.split()) == 3 and l.split()[0].isdigit()]
     if not th: return dict(err='no thermo')
     return dict(n=int(th[-1][1]), pe=float(th[-1][2]))
@@ -112,11 +114,12 @@ with open(OUT, 'a') as fo:
             for f in ('d.ortho', 'd.tri', 'd.ortho_c', 'd.tri_c'): shutil.copy(f'{d}/{f}', vd)
             res[name] = run(vd, inp, np_)
         b = res['base']; viol = []; known = []
+        mpi_not_run = sorted(k for k, r in res.items() if str(r.get('err', '')).startswith('MPI-LAUNCH'))
         if 'err' not in b:
             N = len(s['x'])
             if b['n'] != N: viol.append(('base', f'n {b["n"]} != {N}'))
             for k, r in res.items():
-                if k in ('base', 'clean-base'): continue
+                if k in ('base', 'clean-base') or k in mpi_not_run: continue
                 ref = res['clean-base'] if k.startswith('clean-') else b
                 if 'err' in ref: viol.append((k, 'ref error ' + ref['err'])); continue
                 mult = 2 if k == 'replicate' else 1          # lj units: thermo pe is per atom (norm yes)
@@ -125,7 +128,7 @@ with open(OUT, 'a') as fo:
                 elif abs(r['pe'] - ref['pe']) > 1e-9 * max(1, abs(ref['pe'])): msg = f'pe {r["pe"]!r} vs {ref["pe"]!r}'
                 else: continue
                 (known if k.startswith('tri') and s['known'] else viol).append((k, msg))
-        rec = dict(seed=seed, bnd=s['bnd'], lo=s['lo'], nsplit=s['nsplit'], natoms=len(s['x']), base=b, viol=viol, known=known, nknown=len(s['known']))
+        rec = dict(seed=seed, bnd=s['bnd'], lo=s['lo'], nsplit=s['nsplit'], natoms=len(s['x']), base=b, viol=viol, known=known, nknown=len(s['known']), mpi_not_run=mpi_not_run)
         fo.write(json.dumps(rec) + '\n'); fo.flush()
         print(seed, s['bnd'], 'base', b.get('err', b.get('n')), 'viol', len(viol), [v[0] for v in viol][:6], 'known', len(known), flush=True)
         if not viol: shutil.rmtree(d, ignore_errors=True)
