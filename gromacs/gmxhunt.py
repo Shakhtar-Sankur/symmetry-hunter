@@ -76,7 +76,7 @@ def write(d, s, x, order):
         top += f'M{t}{"p" if qq > 0 else "m" if qq < 0 else "z"}{abs(qq):g}'.replace('.', '') + ' 1\n'
     open(f'{d}/topol.top', 'w').write(top)
 
-def mdp(s, nstlist=10, rlist=None):
+def mdp(s, nstlist=10, rlist=None, fs=0.10):
     rc = s['rc']; m = s['method']
     L = ['integrator=md', 'nsteps=0', 'dt=0.001', 'cutoff-scheme=Verlet', f'nstlist={nstlist}',
          'verlet-buffer-tolerance=-1', f'rlist={rlist or rc + 0.1}', f'rvdw={rc}', f'rcoulomb={rc}',
@@ -89,6 +89,7 @@ def mdp(s, nstlist=10, rlist=None):
           'pme': ['vdwtype=cut-off', 'coulombtype=PME', 'fourierspacing=0.10', 'ewald-rtol=1e-6', 'pme-order=6'],
           'ewald': ['vdwtype=cut-off', 'coulombtype=Ewald', 'fourierspacing=0.10', 'ewald-rtol=1e-6'],
           'ljpme': ['vdwtype=PME', 'coulombtype=PME', 'fourierspacing=0.10', 'ewald-rtol=1e-6', 'ewald-rtol-lj=1e-4', 'pme-order=6']}[m]
+    L = [l.replace('fourierspacing=0.10', f'fourierspacing={fs}') for l in L]
     return '\n'.join(L) + '\n'
 
 def run(d, s, x, order, mdrun_args, mdp_kw={}):
@@ -167,6 +168,7 @@ with open(OUT, 'a') as fo:
             V = {k: v for k, v in V.items() if not k.startswith('dd')}
         if s['method'] in ('pme', 'ljpme'):
             V['dd2-pme1'] = (s['x'], ident, ['-ntmpi', '3', '-ntomp', '1', '-npme', '1', '-dd', '2', '1', '1'], {})
+        fine = None
         for name, (xx, order, args, kw) in V.items():
             r = run(f'{d0}/{name}', s, xx, order, args, kw)
             if 'err' in r:
@@ -174,6 +176,14 @@ with open(OUT, 'a') as fo:
                 continue
             grid = s['method'] in ('pme', 'ljpme') and 'translate' in name or s['method'] in ('pme', 'ljpme') and name == 'image-shift'
             dE, dF, bad = cmp(r, base, *( (1e-5, 1e-3) if grid else (1e-9, 1e-7) ))
+            if bad and grid:
+                # PME is translation invariant only up to its grid error: repeat on a grid twice as fine.
+                # Grid error falls by orders of magnitude; a real bug does not.
+                if fine is None: fine = run(f'{d0}/base-fine', s, s['x'], ident, ['-nt', '1'], dict(fs=0.05))
+                rf = run(f'{d0}/{name}-fine', s, xx, order, args, dict(kw, fs=0.05))
+                if 'err' not in rf and 'err' not in fine:
+                    dE2, dF2, bad = cmp(rf, fine, 1e-6, 1e-4)
+                    if bad: dE, dF = dE2, dF2
             if bad:
                 known = s['method'] == 'ewald' and s['tri'] and name in ('translate', 'image-shift')
                 rec['known' if known else 'viol'].append((name, f'dE {dE:.3g} dF {dF:.3g}'))

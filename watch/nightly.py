@@ -114,7 +114,16 @@ def classify_gromacs(rec, kind, ver):
 
 def classify_openmm(rec):
     out = []
+    # In triclinic periodic boxes the base energy comes from the Reference platform, which has the known neighbour-list
+    # bug. If every flagged CPU result agrees with the others but not with the base, the base is the one that is wrong.
+    cpu = [f for f in rec.get('findings', []) if f['kind'] == 'physics-violation' and 'cpu' in f['variant'] and 'E_var' in f]
+    base_wrong = False
+    if rec.get('tri') and rec.get('method') not in ('NoCutoff', 'CutoffNonPeriodic') and len(cpu) >= 2:
+        ev = [f['E_var'] for f in cpu]
+        base_wrong = (max(ev) - min(ev)) <= 1e-4 * (abs(ev[0]) + 1)
     for f in rec.get('findings', []):
+        if base_wrong and f in cpu:
+            out.append(('openmm#5612', f)); continue
         reference = 'cpu' not in f['variant']
         if f['kind'] == 'physics-violation' and rec.get('tri') and reference and rec.get('method') not in ('NoCutoff', 'CutoffNonPeriodic'):
             out.append(('openmm#5612', f))         # Reference-platform neighbour list in triclinic boxes
