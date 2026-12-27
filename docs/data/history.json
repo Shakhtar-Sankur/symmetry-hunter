@@ -340,38 +340,15 @@
    "version": "GROMACS 2026.3-conda_forge (double precision)",
    "seeds_from": 10360000,
    "systems": 75,
-   "clean": 68,
+   "clean": 69,
    "errors": 0,
    "parallel_not_run": 0,
    "known": {
     "gromacs#5872": 4,
     "gromacs#5716": 25
    },
-   "new": [
-    {
-     "kind": "fep",
-     "seed": 10360504,
-     "detail": [
-      "translate",
-      1.2911250718223989e-05,
-      0.00019204812900070284,
-      3.265096385742564e-05
-     ],
-     "system": {
-      "seed": 10360504,
-      "coul": "pme",
-      "vdwmod": "Potential-shift",
-      "scf": "beutler",
-      "alpha": 1.0,
-      "scpower": 1,
-      "sccoul": "no",
-      "tri": true,
-      "n": 46,
-      "npert": 7
-     }
-    }
-   ],
-   "minutes": 1.6,
+   "new": [],
+   "minutes": 1.7,
    "known_links": {
     "gromacs#5872": "https://gitlab.com/gromacs/gromacs/-/work_items/5872",
     "gromacs#5716": "https://gitlab.com/gromacs/gromacs/-/issues/5716"
@@ -388,300 +365,11 @@
    "errors": 5,
    "parallel_not_run": 0,
    "known": {
-    "lammps#5374": 12,
-    "lammps#5409": 38
+    "lammps#5374": 32,
+    "lammps#5409": 30
    },
-   "new": [
-    {
-     "kind": "edge",
-     "seed": 10360513,
-     "detail": [
-      "clean-tri-change",
-      "pe -0.19003690591225397 vs -0.20445905202556947"
-     ],
-     "system": {
-      "seed": 10360513,
-      "bnd": "ppf",
-      "lo": [
-       -73000.0,
-       -22.077271764679175,
-       1000.0
-      ],
-      "nsplit": 3,
-      "natoms": 44,
-      "base": {
-       "n": 44,
-       "pe": -0.20382737446839175
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360513,
-     "detail": [
-      "clean-tri-read",
-      "pe -0.19003690591225397 vs -0.20445905202556947"
-     ],
-     "system": {
-      "seed": 10360513,
-      "bnd": "ppf",
-      "lo": [
-       -73000.0,
-       -22.077271764679175,
-       1000.0
-      ],
-      "nsplit": 3,
-      "natoms": 44,
-      "base": {
-       "n": 44,
-       "pe": -0.20382737446839175
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360513,
-     "detail": [
-      "clean-tri-read-np3",
-      "pe -0.19003690591225395 vs -0.20445905202556947"
-     ],
-     "system": {
-      "seed": 10360513,
-      "bnd": "ppf",
-      "lo": [
-       -73000.0,
-       -22.077271764679175,
-       1000.0
-      ],
-      "nsplit": 3,
-      "natoms": 44,
-      "base": {
-       "n": 44,
-       "pe": -0.20382737446839175
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360513,
-     "detail": [
-      "clean-tri-read-np3z",
-      "pe -0.19003690591225397 vs -0.20445905202556947"
-     ],
-     "system": {
-      "seed": 10360513,
-      "bnd": "ppf",
-      "lo": [
-       -73000.0,
-       -22.077271764679175,
-       1000.0
-      ],
-      "nsplit": 3,
-      "natoms": 44,
-      "base": {
-       "n": 44,
-       "pe": -0.20382737446839175
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360513,
-     "detail": [
-      "clean-tri-restart",
-      "pe -0.19003690591225397 vs -0.20445905202556947"
-     ],
-     "system": {
-      "seed": 10360513,
-      "bnd": "ppf",
-      "lo": [
-       -73000.0,
-       -22.077271764679175,
-       1000.0
-      ],
-      "nsplit": 3,
-      "natoms": 44,
-      "base": {
-       "n": 44,
-       "pe": -0.20382737446839175
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360513,
-     "detail": [
-      "clean-tri-writedata",
-      "pe -0.19003690591225397 vs -0.20445905202556947"
-     ],
-     "system": {
-      "seed": 10360513,
-      "bnd": "ppf",
-      "lo": [
-       -73000.0,
-       -22.077271764679175,
-       1000.0
-      ],
-      "nsplit": 3,
-      "natoms": 44,
-      "base": {
-       "n": 44,
-       "pe": -0.20382737446839175
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360535,
-     "detail": [
-      "clean-tri-change",
-      "pe -0.6113505757508636 vs -0.6144112308523241"
-     ],
-     "system": {
-      "seed": 10360535,
-      "bnd": "fpp",
-      "lo": [
-       1000.0,
-       0.0,
-       -13.42619445563669
-      ],
-      "nsplit": 3,
-      "natoms": 34,
-      "base": {
-       "n": 34,
-       "pe": -0.616564475801447
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360535,
-     "detail": [
-      "clean-tri-read",
-      "pe -0.6113505757508637 vs -0.6144112308523241"
-     ],
-     "system": {
-      "seed": 10360535,
-      "bnd": "fpp",
-      "lo": [
-       1000.0,
-       0.0,
-       -13.42619445563669
-      ],
-      "nsplit": 3,
-      "natoms": 34,
-      "base": {
-       "n": 34,
-       "pe": -0.616564475801447
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360535,
-     "detail": [
-      "clean-tri-read-np3",
-      "pe -0.6113505757508637 vs -0.6144112308523241"
-     ],
-     "system": {
-      "seed": 10360535,
-      "bnd": "fpp",
-      "lo": [
-       1000.0,
-       0.0,
-       -13.42619445563669
-      ],
-      "nsplit": 3,
-      "natoms": 34,
-      "base": {
-       "n": 34,
-       "pe": -0.616564475801447
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360535,
-     "detail": [
-      "clean-tri-read-np3z",
-      "pe -0.6113505757508637 vs -0.6144112308523241"
-     ],
-     "system": {
-      "seed": 10360535,
-      "bnd": "fpp",
-      "lo": [
-       1000.0,
-       0.0,
-       -13.42619445563669
-      ],
-      "nsplit": 3,
-      "natoms": 34,
-      "base": {
-       "n": 34,
-       "pe": -0.616564475801447
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360535,
-     "detail": [
-      "clean-tri-restart",
-      "pe -0.6113505757508637 vs -0.6144112308523241"
-     ],
-     "system": {
-      "seed": 10360535,
-      "bnd": "fpp",
-      "lo": [
-       1000.0,
-       0.0,
-       -13.42619445563669
-      ],
-      "nsplit": 3,
-      "natoms": 34,
-      "base": {
-       "n": 34,
-       "pe": -0.616564475801447
-      },
-      "nknown": 1
-     }
-    },
-    {
-     "kind": "edge",
-     "seed": 10360535,
-     "detail": [
-      "clean-tri-writedata",
-      "pe -0.6113505757508637 vs -0.6144112308523241"
-     ],
-     "system": {
-      "seed": 10360535,
-      "bnd": "fpp",
-      "lo": [
-       1000.0,
-       0.0,
-       -13.42619445563669
-      ],
-      "nsplit": 3,
-      "natoms": 34,
-      "base": {
-       "n": 34,
-       "pe": -0.616564475801447
-      },
-      "nknown": 1
-     }
-    }
-   ],
-   "minutes": 25.0,
+   "new": [],
+   "minutes": 25.9,
    "known_links": {
     "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
     "lammps#5409": "https://github.com/lammps/lammps/issues/5409"
@@ -699,24 +387,24 @@
    "parallel_not_run": 0,
    "known": {},
    "new": [],
-   "minutes": 1.4,
+   "minutes": 1.3,
    "known_links": {},
    "rules": {
     "mirror": {
      "n": 154,
-     "max_abs": 1.7037733672700342e-11
+     "max_abs": 1.7550090043638602e-11
     },
     "transpose": {
      "n": 154,
-     "max_abs": 6.339223827948774e-13
+     "max_abs": 9.98068623561856e-13
     },
     "scale": {
      "n": 99,
-     "max_abs": 1.2592652425309872e-11
+     "max_abs": 1.2592840501666011e-11
     },
     "superpose": {
      "n": 99,
-     "max_abs": 1.1239942438054178e-11
+     "max_abs": 1.1250583501444618e-11
     },
     "wellorder": {
      "n": 77,
@@ -728,7 +416,7 @@
     },
     "solver": {
      "n": 154,
-     "max_abs": 1.1106661135452904e-11
+     "max_abs": 1.2146683180071341e-11
     },
     "budget_pct": {
      "n": 154,
@@ -740,7 +428,7 @@
     },
     "drnsplit": {
      "n": 55,
-     "max_abs": 4.899108790608877e-13
+     "max_abs": 9.13863418286915e-13
     },
     "pkgsplit": {
      "n": 55,
@@ -778,7 +466,7 @@
    "parallel_not_run": 0,
    "known": {},
    "new": [],
-   "minutes": 0.3,
+   "minutes": 0.2,
    "known_links": {},
    "rules": {}
   },

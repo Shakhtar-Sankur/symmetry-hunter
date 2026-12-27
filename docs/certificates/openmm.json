@@ -3,7 +3,7 @@
  "code": "openmm",
  "did_not_run": 0,
  "field": "molecular dynamics",
- "issued_utc": "2026-12-27T02:00:53Z",
+ "issued_utc": "2026-12-27T03:35:52Z",
  "known_issues_seen": {
   "openmm#5612": {
    "report": "https://github.com/openmm/openmm/issues/5612",
@@ -34,8 +34,8 @@
  ],
  "schema": "physics-certificate/0.1",
  "seeds_from": 10360000,
- "source_commit": "099d8105943fb703a38b53b1acdfae031a5b009f",
+ "source_commit": "9d315bb81e8de3eef517907ae8069cb15fb9c93b",
  "unmatched_results": 0,
  "verdict": "PASS WITH KNOWN ISSUES",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52038808707"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52048693056"
 }
