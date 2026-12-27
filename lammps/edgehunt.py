@@ -1,7 +1,8 @@
 # Edge sweep: atoms placed exactly on / one ulp beside box faces and processor split planes,
 # then the same system is pushed through operations that must not change it.
 # Checks: atom count kept, potential energy unchanged (replicate: count and energy doubled).
-import json, os, shutil, subprocess, sys
+import itertools, json, os, shutil, subprocess, sys
+from fractions import Fraction as Fr
 import numpy as np
 
 LMP = os.environ.get('LMP', 'lmp')
@@ -103,6 +104,28 @@ def run(d, inp, np_):
     if not th: return dict(err='no thermo')
     return dict(n=int(th[-1][1]), pe=float(th[-1][2]))
 
+def exact_pairs(s, X):
+    """Every pair inside the cutoff, periodic images included, from exact rational coordinates.
+    Returns [(energy per atom, on_face)]; on_face = the pair crosses a periodic face that one of its atoms sits on
+    (within two rounding steps), the only pairs that lammps#5374 can miss or count twice."""
+    n = len(X); L = [Fr(s['hi'][k]) - Fr(s['lo'][k]) for k in range(3)]; Q = [[Fr(float(c)) for c in p] for p in X]
+    face = [[any(abs(float(p[k]) - f) <= 2 * np.spacing(max(abs(f), abs(float(p[k])))) for f in (s['lo'][k], s['hi'][k])) for k in range(3)] for p in X]
+    shifts = list(itertools.product(*[(-1, 0, 1) if b == 'p' else (0,) for b in s['bnd']])); out = []
+    for i in range(n):
+        for j in range(i, n):
+            for sh in shifts:
+                if i == j and sh <= (0, 0, 0): continue
+                r2 = sum((Q[i][k] - Q[j][k] - sh[k] * L[k]) ** 2 for k in range(3))
+                if r2 < Fr(RC) ** 2:
+                    r = float(r2); out.append((4 * (r ** -6 - r ** -3) / n, any(sh[k] and (face[i][k] or face[j][k]) for k in range(3))))
+    return out
+
+def explained(delta, pairs, tol=1e-9, most=3):
+    """True if an energy error is exactly the sum of at most `most` missed (-) or doubled (+) pairs at a periodic face."""
+    if abs(delta) <= tol: return True
+    e = [p[0] for p in pairs if p[1] and abs(p[0]) > tol]
+    return any(abs(sum(c) - d) <= tol for d in (delta, -delta) for m in range(1, most + 1) for c in itertools.combinations(e, m))
+
 with open(OUT, 'a') as fo:
     for seed in range(SEED0, SEED0 + NSYS):
         s = make(seed); d = f'{WORK}/{seed}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
@@ -113,7 +136,7 @@ with open(OUT, 'a') as fo:
             vd = f'{d}/{name}'; os.makedirs(vd, exist_ok=True)
             for f in ('d.ortho', 'd.tri', 'd.ortho_c', 'd.tri_c'): shutil.copy(f'{d}/{f}', vd)
             res[name] = run(vd, inp, np_)
-        b = res['base']; viol = []; known = []
+        b = res['base']; viol = []; known = []; k5374 = []; pairs = {}
         mpi_not_run = sorted(k for k, r in res.items() if str(r.get('err', '')).startswith('MPI-LAUNCH'))
         if 'err' not in b:
             N = len(s['x'])
@@ -125,10 +148,16 @@ with open(OUT, 'a') as fo:
                 mult = 2 if k == 'replicate' else 1          # lj units: thermo pe is per atom (norm yes)
                 if 'err' in r: msg = r['err']
                 elif r['n'] != mult * ref['n']: msg = f'n {r["n"]} != {mult * ref["n"]}'
-                elif abs(r['pe'] - ref['pe']) > 1e-9 * max(1, abs(ref['pe'])): msg = f'pe {r["pe"]!r} vs {ref["pe"]!r}'
+                elif abs(r['pe'] - ref['pe']) > 1e-9 * max(1, abs(ref['pe'])):
+                    msg = f'pe {r["pe"]!r} vs {ref["pe"]!r}'
+                    c = k.startswith('clean-')          # which of the two is wrong, and by exactly which pairs?
+                    if c not in pairs: pairs[c] = exact_pairs(s, [p for i, p in enumerate(s['x']) if not (c and i in s['known'])])
+                    ex = sum(p[0] for p in pairs[c])
+                    if explained(r['pe'] - ex, pairs[c]) and explained(ref['pe'] - ex, pairs[c]):
+                        k5374.append((k, f'{msg}, exact {ex!r}')); continue
                 else: continue
                 (known if k.startswith('tri') and s['known'] else viol).append((k, msg))
-        rec = dict(seed=seed, bnd=s['bnd'], lo=s['lo'], nsplit=s['nsplit'], natoms=len(s['x']), base=b, viol=viol, known=known, nknown=len(s['known']), mpi_not_run=mpi_not_run)
+        rec = dict(seed=seed, bnd=s['bnd'], lo=s['lo'], nsplit=s['nsplit'], natoms=len(s['x']), base=b, viol=viol, known=known, known5374=k5374, nknown=len(s['known']), mpi_not_run=mpi_not_run)
         fo.write(json.dumps(rec) + '\n'); fo.flush()
-        print(seed, s['bnd'], 'base', b.get('err', b.get('n')), 'viol', len(viol), [v[0] for v in viol][:6], 'known', len(known), flush=True)
+        print(seed, s['bnd'], 'base', b.get('err', b.get('n')), 'viol', len(viol), [v[0] for v in viol][:6], 'known', len(known), 'known5374', len(k5374), flush=True)
         if not viol: shutil.rmtree(d, ignore_errors=True)

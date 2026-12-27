@@ -90,7 +90,7 @@ def write(d, s, x, order, swap=False, mode='fe'):
         top += f'{kinds[key]} 1\n'
     open(f'{d}/topol.top', 'w').write(top)
 
-def mdp(s, lam=None, lamstate=None, fe=True):
+def mdp(s, lam=None, lamstate=None, fe=True, fs='0.10'):
     rc = s['rc']
     L = ['integrator=md', 'nsteps=0', 'dt=0.001', 'continuation=yes', 'cutoff-scheme=Verlet', 'nstlist=10',
          'verlet-buffer-tolerance=-1', f'rlist={rc + 0.1}', f'rvdw={rc}', f'rcoulomb={rc}', 'DispCorr=no',
@@ -106,11 +106,11 @@ def mdp(s, lam=None, lamstate=None, fe=True):
         if s['scf'] == 'beutler': L += [f'sc-alpha={s["alpha"]}', f'sc-power={s["scpower"]}', 'sc-r-power=6', 'sc-sigma=0.3']
         else: L += ['sc-gapsys-scale-linpoint-lj=0.85', 'sc-gapsys-scale-linpoint-q=0.3']
         L.append(f'init-lambda-state={lamstate}' if lamstate is not None else f'init-lambda={lam}')
-    return '\n'.join(L) + '\n'
+    return '\n'.join(l.replace('fourierspacing=0.10', f'fourierspacing={fs}') for l in L) + '\n'
 
-def run(d, s, x, order, args=('-nt', '1'), swap=False, mode='fe', lam=None, lamstate=None):
+def run(d, s, x, order, args=('-nt', '1'), swap=False, mode='fe', lam=None, lamstate=None, fs='0.10'):
     shutil.rmtree(d, ignore_errors=True); write(d, s, x, order, swap, mode)
-    open(f'{d}/grompp.mdp', 'w').write(mdp(s, lam, lamstate, fe=(mode == 'fe')))
+    open(f'{d}/grompp.mdp', 'w').write(mdp(s, lam, lamstate, fe=(mode == 'fe'), fs=fs))
     r = subprocess.run([GMX, 'grompp', '-f', 'grompp.mdp', '-c', 'conf.gro', '-p', 'topol.top', '-o', 't.tpr', '-maxwarn', '20'], cwd=d, capture_output=True, text=True)
     if r.returncode: return dict(err='grompp: ' + ' '.join((r.stdout + r.stderr).split('Fatal error:')[-1].split()[:50]))
     r = subprocess.run([GMX, 'mdrun', '-s', 't.tpr', '-deffnm', 't', *args], cwd=d, capture_output=True, text=True, timeout=600)
@@ -187,7 +187,16 @@ with open(OUT, 'a') as fo:
             grid = s['coul'] in ('pme', 'ljpme') and name == 'translate'
             tE, tF = ((1e-4, 1e-3) if s['coul'] == 'ljpme' else (1e-5, 1e-3)) if grid else (1e-9, 1e-8)
             dE = rel(r['pot'], base['pot']); dF = np.abs(r['f'] - base['f']).max() / Fs; dD = rel(r['dvdl'], base['dvdl'], 1.0)
-            if dE > tE or dF > tF or dD > (1e-3 if grid else 1e-8): rec['viol'].append((name, dE, dF, dD))
+            bad = dE > tE or dF > tF or dD > (1e-3 if grid else 1e-8)
+            if bad and grid:
+                # PME is translation invariant only up to its grid error: repeat on a grid twice as fine.
+                # Grid error falls by orders of magnitude; a real bug does not.
+                g0 = run(f'{d0}/base-fine', s, s['x'], ident, lamstate=k, fs='0.05'); g1 = run(f'{d0}/{name}-fine', s, xx, order, args=args, lamstate=k, fs='0.05')
+                if 'err' not in g0 and 'err' not in g1:
+                    e2, f2, d2 = rel(g1['pot'], g0['pot']), np.abs(g1['f'] - g0['f']).max() / Fs, rel(g1['dvdl'], g0['dvdl'], 1.0)
+                    bad = e2 > tE / 10 or f2 > tF / 10 or d2 > 1e-4
+                    if bad: dE, dF, dD = e2, f2, d2
+            if bad: rec['viol'].append((name, dE, dF, dD))
         fo.write(json.dumps(rec, default=float) + '\n'); fo.flush()
         print(seed, s['coul'], s['vdwmod'], s['scf'], 'a', s['alpha'], 'p', s['scpower'], 'scq', s['sccoul'], 'tri' if s['tri'] else 'ortho',
               'viol', [v[0] for v in rec['viol']], 'skip', [v[0] for v in rec['skip']], flush=True)

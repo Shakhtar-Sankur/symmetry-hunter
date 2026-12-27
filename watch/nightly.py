@@ -94,6 +94,7 @@ def classify_lammps(rec, kind):
     else:   # edge sweep: hunter already separates the triclinic wall case
         if rec.get('base', {}).get('err'): return [('error', rec['base']['err'])]
         out += [('lammps#5409', k) for k in rec.get('known', [])]
+        out += [('lammps#5374', k) for k in rec.get('known5374', [])]      # proved pair by pair against the exact energy
         out += [('new', v) for v in rec.get('viol', []) if 'mpirun not available' not in str(v)]
     return out
 
@@ -240,7 +241,7 @@ def main():
             if l in KNOWN: summary['known'][l] = summary['known'].get(l, 0) + 1
             elif l == 'new':
                 item = dict(kind=kind, seed=r.get('seed'), detail=detail,
-                            system={k: v for k, v in r.items() if k not in ('findings', 'viol', 'known', 'skip', 'box', 'mpi_not_run')})
+                            system={k: v for k, v in r.items() if k not in ('findings', 'viol', 'known', 'known5374', 'skip', 'box', 'mpi_not_run')})
                 summary['new'].append(item)
                 src = os.path.join(workdirs.get(kind, ''), str(r.get('seed')))
                 if workdirs.get(kind) and os.path.isdir(src):
