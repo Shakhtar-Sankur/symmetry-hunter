@@ -20,6 +20,11 @@ jobs:
   hunt:
     runs-on: ubuntu-latest
     timeout-minutes: 170
+    env:
+      # All MPI ranks run on one machine: use shared memory only. Some GitHub runners have an Azure
+      # network adapter (mana_0) that UCX tries to open and fails on, which stops every mpirun.
+      OMPI_MCA_pml: ob1
+      OMPI_MCA_btl: self,sm
     strategy:
       fail-fast: false
       matrix:
