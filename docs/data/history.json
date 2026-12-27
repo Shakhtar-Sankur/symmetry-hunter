@@ -333,6 +333,492 @@
      "max_abs": 4.808
     }
    }
+  },
+  {
+   "code": "gromacs",
+   "date": "2026-12-27",
+   "version": "GROMACS 2026.3-conda_forge (double precision)",
+   "seeds_from": 10360000,
+   "systems": 75,
+   "clean": 68,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "gromacs#5872": 4,
+    "gromacs#5716": 25
+   },
+   "new": [
+    {
+     "kind": "fep",
+     "seed": 10360504,
+     "detail": [
+      "translate",
+      1.2911250718223989e-05,
+      0.00019204812900070284,
+      3.265096385742564e-05
+     ],
+     "system": {
+      "seed": 10360504,
+      "coul": "pme",
+      "vdwmod": "Potential-shift",
+      "scf": "beutler",
+      "alpha": 1.0,
+      "scpower": 1,
+      "sccoul": "no",
+      "tri": true,
+      "n": 46,
+      "npert": 7
+     }
+    }
+   ],
+   "minutes": 1.6,
+   "known_links": {
+    "gromacs#5872": "https://gitlab.com/gromacs/gromacs/-/work_items/5872",
+    "gromacs#5716": "https://gitlab.com/gromacs/gromacs/-/issues/5716"
+   },
+   "rules": {}
+  },
+  {
+   "code": "lammps",
+   "date": "2026-12-27",
+   "version": "LAMMPS 22 Jul 2025 - Update 6",
+   "seeds_from": 10360000,
+   "systems": 160,
+   "clean": 133,
+   "errors": 5,
+   "parallel_not_run": 0,
+   "known": {
+    "lammps#5374": 12,
+    "lammps#5409": 38
+   },
+   "new": [
+    {
+     "kind": "edge",
+     "seed": 10360513,
+     "detail": [
+      "clean-tri-change",
+      "pe -0.19003690591225397 vs -0.20445905202556947"
+     ],
+     "system": {
+      "seed": 10360513,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -22.077271764679175,
+       1000.0
+      ],
+      "nsplit": 3,
+      "natoms": 44,
+      "base": {
+       "n": 44,
+       "pe": -0.20382737446839175
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360513,
+     "detail": [
+      "clean-tri-read",
+      "pe -0.19003690591225397 vs -0.20445905202556947"
+     ],
+     "system": {
+      "seed": 10360513,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -22.077271764679175,
+       1000.0
+      ],
+      "nsplit": 3,
+      "natoms": 44,
+      "base": {
+       "n": 44,
+       "pe": -0.20382737446839175
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360513,
+     "detail": [
+      "clean-tri-read-np3",
+      "pe -0.19003690591225395 vs -0.20445905202556947"
+     ],
+     "system": {
+      "seed": 10360513,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -22.077271764679175,
+       1000.0
+      ],
+      "nsplit": 3,
+      "natoms": 44,
+      "base": {
+       "n": 44,
+       "pe": -0.20382737446839175
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360513,
+     "detail": [
+      "clean-tri-read-np3z",
+      "pe -0.19003690591225397 vs -0.20445905202556947"
+     ],
+     "system": {
+      "seed": 10360513,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -22.077271764679175,
+       1000.0
+      ],
+      "nsplit": 3,
+      "natoms": 44,
+      "base": {
+       "n": 44,
+       "pe": -0.20382737446839175
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360513,
+     "detail": [
+      "clean-tri-restart",
+      "pe -0.19003690591225397 vs -0.20445905202556947"
+     ],
+     "system": {
+      "seed": 10360513,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -22.077271764679175,
+       1000.0
+      ],
+      "nsplit": 3,
+      "natoms": 44,
+      "base": {
+       "n": 44,
+       "pe": -0.20382737446839175
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360513,
+     "detail": [
+      "clean-tri-writedata",
+      "pe -0.19003690591225397 vs -0.20445905202556947"
+     ],
+     "system": {
+      "seed": 10360513,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -22.077271764679175,
+       1000.0
+      ],
+      "nsplit": 3,
+      "natoms": 44,
+      "base": {
+       "n": 44,
+       "pe": -0.20382737446839175
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360535,
+     "detail": [
+      "clean-tri-change",
+      "pe -0.6113505757508636 vs -0.6144112308523241"
+     ],
+     "system": {
+      "seed": 10360535,
+      "bnd": "fpp",
+      "lo": [
+       1000.0,
+       0.0,
+       -13.42619445563669
+      ],
+      "nsplit": 3,
+      "natoms": 34,
+      "base": {
+       "n": 34,
+       "pe": -0.616564475801447
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360535,
+     "detail": [
+      "clean-tri-read",
+      "pe -0.6113505757508637 vs -0.6144112308523241"
+     ],
+     "system": {
+      "seed": 10360535,
+      "bnd": "fpp",
+      "lo": [
+       1000.0,
+       0.0,
+       -13.42619445563669
+      ],
+      "nsplit": 3,
+      "natoms": 34,
+      "base": {
+       "n": 34,
+       "pe": -0.616564475801447
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360535,
+     "detail": [
+      "clean-tri-read-np3",
+      "pe -0.6113505757508637 vs -0.6144112308523241"
+     ],
+     "system": {
+      "seed": 10360535,
+      "bnd": "fpp",
+      "lo": [
+       1000.0,
+       0.0,
+       -13.42619445563669
+      ],
+      "nsplit": 3,
+      "natoms": 34,
+      "base": {
+       "n": 34,
+       "pe": -0.616564475801447
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360535,
+     "detail": [
+      "clean-tri-read-np3z",
+      "pe -0.6113505757508637 vs -0.6144112308523241"
+     ],
+     "system": {
+      "seed": 10360535,
+      "bnd": "fpp",
+      "lo": [
+       1000.0,
+       0.0,
+       -13.42619445563669
+      ],
+      "nsplit": 3,
+      "natoms": 34,
+      "base": {
+       "n": 34,
+       "pe": -0.616564475801447
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360535,
+     "detail": [
+      "clean-tri-restart",
+      "pe -0.6113505757508637 vs -0.6144112308523241"
+     ],
+     "system": {
+      "seed": 10360535,
+      "bnd": "fpp",
+      "lo": [
+       1000.0,
+       0.0,
+       -13.42619445563669
+      ],
+      "nsplit": 3,
+      "natoms": 34,
+      "base": {
+       "n": 34,
+       "pe": -0.616564475801447
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10360535,
+     "detail": [
+      "clean-tri-writedata",
+      "pe -0.6113505757508637 vs -0.6144112308523241"
+     ],
+     "system": {
+      "seed": 10360535,
+      "bnd": "fpp",
+      "lo": [
+       1000.0,
+       0.0,
+       -13.42619445563669
+      ],
+      "nsplit": 3,
+      "natoms": 34,
+      "base": {
+       "n": 34,
+       "pe": -0.616564475801447
+      },
+      "nknown": 1
+     }
+    }
+   ],
+   "minutes": 25.0,
+   "known_links": {
+    "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
+    "lammps#5409": "https://github.com/lammps/lammps/issues/5409"
+   },
+   "rules": {}
+  },
+  {
+   "code": "modflow",
+   "date": "2026-12-27",
+   "version": "MODFLOW 6 6.8.2",
+   "seeds_from": 10360000,
+   "systems": 160,
+   "clean": 154,
+   "errors": 6,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 1.4,
+   "known_links": {},
+   "rules": {
+    "mirror": {
+     "n": 154,
+     "max_abs": 1.7037733672700342e-11
+    },
+    "transpose": {
+     "n": 154,
+     "max_abs": 6.339223827948774e-13
+    },
+    "scale": {
+     "n": 99,
+     "max_abs": 1.2592652425309872e-11
+    },
+    "superpose": {
+     "n": 99,
+     "max_abs": 1.1239942438054178e-11
+    },
+    "wellorder": {
+     "n": 77,
+     "max_abs": 0.0
+    },
+    "wellsplit": {
+     "n": 99,
+     "max_abs": 0.0
+    },
+    "solver": {
+     "n": 154,
+     "max_abs": 1.1106661135452904e-11
+    },
+    "budget_pct": {
+     "n": 154,
+     "max_abs": 0.0
+    },
+    "rivorder": {
+     "n": 55,
+     "max_abs": 0.0
+    },
+    "drnsplit": {
+     "n": 55,
+     "max_abs": 4.899108790608877e-13
+    },
+    "pkgsplit": {
+     "n": 55,
+     "max_abs": 0.0
+    }
+   }
+  },
+  {
+   "code": "openmm",
+   "date": "2026-12-27",
+   "version": "OpenMM 8.6.1",
+   "seeds_from": 10360000,
+   "systems": 200,
+   "clean": 195,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "openmm#5612": 5
+   },
+   "new": [],
+   "minutes": 0.2,
+   "known_links": {
+    "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
+   },
+   "rules": {}
+  },
+  {
+   "code": "pyscf",
+   "date": "2026-12-27",
+   "version": "PySCF 2.15.1",
+   "seeds_from": 10360000,
+   "systems": 300,
+   "clean": 299,
+   "errors": 1,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 0.3,
+   "known_links": {},
+   "rules": {}
+  },
+  {
+   "code": "swmm",
+   "date": "2026-12-27",
+   "version": "SWMM 5.2.4",
+   "seeds_from": 10360000,
+   "systems": 40,
+   "clean": 9,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "swmm#254": 31,
+    "swmm#255": 2
+   },
+   "new": [],
+   "minutes": 0.0,
+   "known_links": {
+    "swmm#254": "https://github.com/USEPA/Stormwater-Management-Model/issues/254",
+    "swmm#255": "https://github.com/USEPA/Stormwater-Management-Model/issues/255"
+   },
+   "rules": {
+    "rename": {
+     "n": 40,
+     "max_abs": 0.0
+    },
+    "reorder": {
+     "n": 40,
+     "max_abs": 0.003405865030023789
+    },
+    "units": {
+     "n": 40,
+     "max_abs": 0.03141910205547381
+    },
+    "continuity_max_abs_pct": {
+     "n": 40,
+     "max_abs": 7.451
+    }
+   }
   }
  ]
 }
