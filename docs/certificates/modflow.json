@@ -3,7 +3,7 @@
  "code": "modflow",
  "did_not_run": 7,
  "field": "groundwater flow",
- "issued_utc": "2026-12-26T04:25:58Z",
+ "issued_utc": "2026-12-27T01:08:41Z",
  "known_issues_seen": {},
  "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
  "models_tested": 160,
@@ -12,11 +12,11 @@
  "parallel_cases_not_run": 0,
  "release": "MODFLOW 6 6.8.2",
  "rerun": "python watch/nightly.py modflow --date 2026-12-26",
- "results_sha256": "bcaae3a1d1b74f3da23c97f7e2d891e78f0b599a1b362da585ea07a3214577c0",
+ "results_sha256": "e193a6617b7d0ad509cdd81a8f551906bd0871d4282da0515685493d9bdf749b",
  "rules": [
   {
    "holds": true,
-   "largest_deviation": 2.1659589442405697e-11,
+   "largest_deviation": 2.1661379831441828e-11,
    "models": 153,
    "rule": "mirror",
    "statement": "mirrored model gives mirrored heads",
@@ -24,7 +24,7 @@
   },
   {
    "holds": true,
-   "largest_deviation": 1.417253198091274e-12,
+   "largest_deviation": 6.965297809374521e-13,
    "models": 153,
    "rule": "transpose",
    "statement": "rows and columns swapped gives transposed heads",
@@ -32,7 +32,7 @@
   },
   {
    "holds": true,
-   "largest_deviation": 1.1023275647312843e-11,
+   "largest_deviation": 1.1023499161560122e-11,
    "models": 100,
    "rule": "scaling",
    "statement": "every stress and fixed head times c gives heads times c (confined models)",
@@ -40,7 +40,7 @@
   },
   {
    "holds": true,
-   "largest_deviation": 1.686076087502338e-11,
+   "largest_deviation": 1.6856183748526914e-11,
    "models": 100,
    "rule": "superposition",
    "statement": "h(A+B) = h(A) + h(B) - h(0) (confined models)",
@@ -72,7 +72,7 @@
   },
   {
    "holds": true,
-   "largest_deviation": 4.643836526497569e-13,
+   "largest_deviation": 7.748190403246005e-13,
    "models": 53,
    "rule": "drain split",
    "statement": "a drain split into two half-conductance drains gives identical heads",
@@ -88,7 +88,7 @@
   },
   {
    "holds": true,
-   "largest_deviation": 2.2632059674414473e-11,
+   "largest_deviation": 1.5627423077793255e-11,
    "models": 153,
    "rule": "solver",
    "statement": "another linear solver or preconditioner gives the same heads to tolerance",
@@ -105,8 +105,8 @@
  ],
  "schema": "physics-certificate/0.1",
  "seeds_from": 10359000,
- "source_commit": "afec455d845af6ee4447e76418f7053d4bb22fb9",
+ "source_commit": "c44f97a232b60fb958c238643a894f17c6d5b469",
  "unmatched_results": 0,
  "verdict": "PASS",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51887178725"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52026933552"
 }

@@ -3,7 +3,7 @@
  "code": "swmm",
  "did_not_run": 0,
  "field": "urban drainage and storm water",
- "issued_utc": "2026-12-26T04:25:58Z",
+ "issued_utc": "2026-12-27T01:08:41Z",
  "known_issues_seen": {
   "swmm#254": {
    "report": "https://github.com/USEPA/Stormwater-Management-Model/issues/254",
@@ -58,8 +58,8 @@
  ],
  "schema": "physics-certificate/0.1",
  "seeds_from": 10359000,
- "source_commit": "afec455d845af6ee4447e76418f7053d4bb22fb9",
+ "source_commit": "c44f97a232b60fb958c238643a894f17c6d5b469",
  "unmatched_results": 0,
  "verdict": "PASS WITH KNOWN ISSUES",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/51887178725"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52026933552"
 }

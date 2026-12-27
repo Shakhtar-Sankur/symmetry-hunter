@@ -166,76 +166,15 @@
    "version": "GROMACS 2026.3-conda_forge (double precision)",
    "seeds_from": 10359000,
    "systems": 75,
-   "clean": 66,
+   "clean": 68,
    "errors": 0,
    "parallel_not_run": 0,
    "known": {
     "gromacs#5872": 1,
-    "gromacs#5716": 79
+    "gromacs#5716": 84
    },
-   "new": [
-    {
-     "kind": "hunt",
-     "seed": 10359019,
-     "detail": [
-      "translate",
-      "dE 5.77e-05 dF 0.000226"
-     ],
-     "system": {
-      "seed": 10359019,
-      "method": "pme",
-      "rc": 0.9,
-      "tri": true,
-      "n": 57
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359019,
-     "detail": [
-      "dd2x-translate",
-      "dE 5.77e-05 dF 0.000226"
-     ],
-     "system": {
-      "seed": 10359019,
-      "method": "pme",
-      "rc": 0.9,
-      "tri": true,
-      "n": 57
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359027,
-     "detail": [
-      "translate",
-      "dE 1.97e-05 dF 6.53e-05"
-     ],
-     "system": {
-      "seed": 10359027,
-      "method": "ljpme",
-      "rc": 1.0,
-      "tri": false,
-      "n": 40
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359027,
-     "detail": [
-      "dd2x-translate",
-      "dE 1.97e-05 dF 6.53e-05"
-     ],
-     "system": {
-      "seed": 10359027,
-      "method": "ljpme",
-      "rc": 1.0,
-      "tri": false,
-      "n": 40
-     }
-    }
-   ],
-   "minutes": 1.6,
+   "new": [],
+   "minutes": 1.5,
    "known_links": {
     "gromacs#5872": "https://gitlab.com/gromacs/gromacs/-/work_items/5872",
     "gromacs#5716": "https://gitlab.com/gromacs/gromacs/-/issues/5716"
@@ -248,15 +187,15 @@
    "version": "LAMMPS 22 Jul 2025 - Update 6",
    "seeds_from": 10359000,
    "systems": 160,
-   "clean": 129,
-   "errors": 11,
-   "parallel_not_run": 0,
+   "clean": 0,
+   "errors": 140,
+   "parallel_not_run": 149,
    "known": {
     "lammps#5374": 9,
-    "lammps#5409": 39
+    "lammps#5409": 19
    },
    "new": [],
-   "minutes": 87.2,
+   "minutes": 82.0,
    "known_links": {
     "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
     "lammps#5409": "https://github.com/lammps/lammps/issues/5409"
@@ -274,24 +213,24 @@
    "parallel_not_run": 0,
    "known": {},
    "new": [],
-   "minutes": 1.0,
+   "minutes": 1.4,
    "known_links": {},
    "rules": {
     "mirror": {
      "n": 153,
-     "max_abs": 2.1659589442405697e-11
+     "max_abs": 2.1661379831441828e-11
     },
     "transpose": {
      "n": 153,
-     "max_abs": 1.417253198091274e-12
+     "max_abs": 6.965297809374521e-13
     },
     "scale": {
      "n": 100,
-     "max_abs": 1.1023275647312843e-11
+     "max_abs": 1.1023499161560122e-11
     },
     "superpose": {
      "n": 100,
-     "max_abs": 1.686076087502338e-11
+     "max_abs": 1.6856183748526914e-11
     },
     "wellorder": {
      "n": 85,
@@ -303,7 +242,7 @@
     },
     "solver": {
      "n": 153,
-     "max_abs": 2.2632059674414473e-11
+     "max_abs": 1.5627423077793255e-11
     },
     "budget_pct": {
      "n": 153,
@@ -315,7 +254,7 @@
     },
     "drnsplit": {
      "n": 53,
-     "max_abs": 4.643836526497569e-13
+     "max_abs": 7.748190403246005e-13
     },
     "pkgsplit": {
      "n": 53,
@@ -333,274 +272,9 @@
    "errors": 0,
    "parallel_not_run": 0,
    "known": {
-    "openmm#5612": 12
+    "openmm#5612": 24
    },
-   "new": [
-    {
-     "kind": "hunt",
-     "seed": 10359052,
-     "detail": {
-      "variant": "cpu-1thread",
-      "kind": "physics-violation",
-      "rel_dE": 0.004958874687046319,
-      "rel_dF": 0.010154433641793149,
-      "E_base": -63.607195391394775,
-      "E_var": -63.291328981532544
-     },
-     "system": {
-      "seed": 10359052,
-      "method": "CutoffPeriodic",
-      "N": 90,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": true,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359052,
-     "detail": {
-      "variant": "cpu-4threads",
-      "kind": "physics-violation",
-      "rel_dE": 0.004958874687046319,
-      "rel_dF": 0.010154449470378999,
-      "E_base": -63.607195391394775,
-      "E_var": -63.291328981532544
-     },
-     "system": {
-      "seed": 10359052,
-      "method": "CutoffPeriodic",
-      "N": 90,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": true,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359052,
-     "detail": {
-      "variant": "translate-cpu",
-      "kind": "physics-violation",
-      "rel_dE": 0.004958616420071503,
-      "rel_dF": 0.010154496956136549,
-      "E_base": -63.607195391394775,
-      "E_var": -63.2913454324145
-     },
-     "system": {
-      "seed": 10359052,
-      "method": "CutoffPeriodic",
-      "N": 90,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": true,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359052,
-     "detail": {
-      "variant": "image-shift-cpu",
-      "kind": "physics-violation",
-      "rel_dE": 0.004958874687046319,
-      "rel_dF": 0.010154449470378999,
-      "E_base": -63.607195391394775,
-      "E_var": -63.291328981532544
-     },
-     "system": {
-      "seed": 10359052,
-      "method": "CutoffPeriodic",
-      "N": 90,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": true,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359070,
-     "detail": {
-      "variant": "cpu-1thread",
-      "kind": "physics-violation",
-      "rel_dE": 0.005037590271105543,
-      "rel_dF": 0.009014133638066496,
-      "E_base": 87.40819488156066,
-      "E_var": 86.96726369857788
-     },
-     "system": {
-      "seed": 10359070,
-      "method": "CutoffPeriodic",
-      "N": 120,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": false,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359070,
-     "detail": {
-      "variant": "cpu-4threads",
-      "kind": "physics-violation",
-      "rel_dE": 0.005037590271105543,
-      "rel_dF": 0.009014122541184187,
-      "E_base": 87.40819488156066,
-      "E_var": 86.96726369857788
-     },
-     "system": {
-      "seed": 10359070,
-      "method": "CutoffPeriodic",
-      "N": 120,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": false,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359070,
-     "detail": {
-      "variant": "translate-cpu",
-      "kind": "physics-violation",
-      "rel_dE": 0.00503852184697276,
-      "rel_dF": 0.00901410034741957,
-      "E_base": 87.40819488156066,
-      "E_var": 86.96718215942383
-     },
-     "system": {
-      "seed": 10359070,
-      "method": "CutoffPeriodic",
-      "N": 120,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": false,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359070,
-     "detail": {
-      "variant": "image-shift-cpu",
-      "kind": "physics-violation",
-      "rel_dE": 0.005037800011870969,
-      "rel_dF": 0.009014133638066496,
-      "E_base": 87.40819488156066,
-      "E_var": 86.96724534034729
-     },
-     "system": {
-      "seed": 10359070,
-      "method": "CutoffPeriodic",
-      "N": 120,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": false,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359096,
-     "detail": {
-      "variant": "cpu-1thread",
-      "kind": "physics-violation",
-      "rel_dE": 0.011198858619700292,
-      "rel_dF": 0.06644416364704428,
-      "E_base": -268.0084341693205,
-      "E_var": -265.00603770889524
-     },
-     "system": {
-      "seed": 10359096,
-      "method": "CutoffPeriodic",
-      "N": 90,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": true,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359096,
-     "detail": {
-      "variant": "cpu-4threads",
-      "kind": "physics-violation",
-      "rel_dE": 0.011198858619700292,
-      "rel_dF": 0.06644416364704428,
-      "E_base": -268.0084341693205,
-      "E_var": -265.00603770889524
-     },
-     "system": {
-      "seed": 10359096,
-      "method": "CutoffPeriodic",
-      "N": 90,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": true,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359096,
-     "detail": {
-      "variant": "translate-cpu",
-      "kind": "physics-violation",
-      "rel_dE": 0.01119872967193498,
-      "rel_dF": 0.06644415025649944,
-      "E_base": -268.0084341693205,
-      "E_var": -265.0060722795892
-     },
-     "system": {
-      "seed": 10359096,
-      "method": "CutoffPeriodic",
-      "N": 90,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": true,
-      "sec": 0.0
-     }
-    },
-    {
-     "kind": "hunt",
-     "seed": 10359096,
-     "detail": {
-      "variant": "image-shift-cpu",
-      "kind": "physics-violation",
-      "rel_dE": 0.011198858619700292,
-      "rel_dF": 0.06644416364704428,
-      "E_base": -268.0084341693205,
-      "E_var": -265.00603770889524
-     },
-     "system": {
-      "seed": 10359096,
-      "method": "CutoffPeriodic",
-      "N": 90,
-      "tri": true,
-      "bonds": 0,
-      "switch": false,
-      "dispcorr": true,
-      "sec": 0.0
-     }
-    }
-   ],
+   "new": [],
    "minutes": 0.2,
    "known_links": {
     "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
