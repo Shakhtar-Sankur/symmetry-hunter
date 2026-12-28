@@ -507,6 +507,305 @@
      "max_abs": 7.451
     }
    }
+  },
+  {
+   "code": "gromacs",
+   "date": "2026-12-28",
+   "version": "GROMACS 2026.3-conda_forge (double precision)",
+   "seeds_from": 10361000,
+   "systems": 75,
+   "clean": 67,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "gromacs#5872": 4,
+    "gromacs#5716": 56
+   },
+   "new": [],
+   "minutes": 1.6,
+   "known_links": {
+    "gromacs#5872": "https://gitlab.com/gromacs/gromacs/-/work_items/5872",
+    "gromacs#5716": "https://gitlab.com/gromacs/gromacs/-/issues/5716"
+   },
+   "rules": {}
+  },
+  {
+   "code": "lammps",
+   "date": "2026-12-28",
+   "version": "LAMMPS 22 Jul 2025 - Update 6",
+   "seeds_from": 10361000,
+   "systems": 160,
+   "clean": 128,
+   "errors": 8,
+   "parallel_not_run": 0,
+   "known": {
+    "lammps#5374": 23,
+    "lammps#5409": 36
+   },
+   "new": [
+    {
+     "kind": "edge",
+     "seed": 10361517,
+     "detail": [
+      "replicate",
+      "pe -0.31086663727965297 vs -0.3121425847793258"
+     ],
+     "system": {
+      "seed": 10361517,
+      "bnd": "ffp",
+      "lo": [
+       -73000.0,
+       -73000.0,
+       -19.55447525126489
+      ],
+      "nsplit": 4,
+      "natoms": 44,
+      "base": {
+       "n": 44,
+       "pe": -0.3121425847793258
+      },
+      "nknown": 2
+     }
+    }
+   ],
+   "minutes": 25.8,
+   "known_links": {
+    "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
+    "lammps#5409": "https://github.com/lammps/lammps/issues/5409"
+   },
+   "rules": {}
+  },
+  {
+   "code": "modflow",
+   "date": "2026-12-28",
+   "version": "MODFLOW 6 6.8.2",
+   "seeds_from": 10361000,
+   "systems": 160,
+   "clean": 154,
+   "errors": 5,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [
+    {
+     "kind": "linear",
+     "seed": 10361023,
+     "detail": [
+      "mirror",
+      "error: e and time (yyyy/mm/dd hh:mm:ss): 2026/12/28  0:01:01\n Elapsed run time:  0.444 Seconds\n\n\nERROR REPORT:\n\n  1.  Simulation convergence failure occurred 1 time(s).\n Premature termination of simulation.\n"
+     ],
+     "system": {
+      "seed": 10361023,
+      "shape": [
+       2,
+       20,
+       4
+      ],
+      "err": null,
+      "checks": {
+       "mirror": "err",
+       "transpose": "err",
+       "scale": 2.192238993934964e-12,
+       "superpose": 1.4327094016708234e-15,
+       "wellorder": 0.0,
+       "wellsplit": 0.0,
+       "solver": 3.292366205039552e-12,
+       "budget_pct": -0.0
+      }
+     }
+    },
+    {
+     "kind": "linear",
+     "seed": 10361023,
+     "detail": [
+      "transpose",
+      "error: e and time (yyyy/mm/dd hh:mm:ss): 2026/12/28  0:01:01\n Elapsed run time:  0.506 Seconds\n\n\nERROR REPORT:\n\n  1.  Simulation convergence failure occurred 1 time(s).\n Premature termination of simulation.\n"
+     ],
+     "system": {
+      "seed": 10361023,
+      "shape": [
+       2,
+       20,
+       4
+      ],
+      "err": null,
+      "checks": {
+       "mirror": "err",
+       "transpose": "err",
+       "scale": 2.192238993934964e-12,
+       "superpose": 1.4327094016708234e-15,
+       "wellorder": 0.0,
+       "wellsplit": 0.0,
+       "solver": 3.292366205039552e-12,
+       "budget_pct": -0.0
+      }
+     }
+    }
+   ],
+   "minutes": 0.8,
+   "known_links": {},
+   "rules": {
+    "mirror": {
+     "n": 154,
+     "max_abs": 1.8338523071718177e-11
+    },
+    "transpose": {
+     "n": 154,
+     "max_abs": 1.3749774851166552e-12
+    },
+    "scale": {
+     "n": 99,
+     "max_abs": 1.40359428525762e-11
+    },
+    "superpose": {
+     "n": 99,
+     "max_abs": 1.3261581198672748e-11
+    },
+    "wellorder": {
+     "n": 78,
+     "max_abs": 0.0
+    },
+    "wellsplit": {
+     "n": 99,
+     "max_abs": 0.0
+    },
+    "solver": {
+     "n": 155,
+     "max_abs": 1.3671535419121764e-11
+    },
+    "budget_pct": {
+     "n": 155,
+     "max_abs": 0.0
+    },
+    "rivorder": {
+     "n": 56,
+     "max_abs": 0.0
+    },
+    "drnsplit": {
+     "n": 56,
+     "max_abs": 9.083694657993199e-13
+    },
+    "pkgsplit": {
+     "n": 56,
+     "max_abs": 0.0
+    }
+   }
+  },
+  {
+   "code": "openmm",
+   "date": "2026-12-28",
+   "version": "OpenMM 8.6.1",
+   "seeds_from": 10361000,
+   "systems": 200,
+   "clean": 190,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "openmm#5612": 19
+   },
+   "new": [
+    {
+     "kind": "hunt",
+     "seed": 10361053,
+     "detail": {
+      "variant": "cpu-1thread",
+      "kind": "physics-violation",
+      "rel_dE": 0.006402744927353957,
+      "rel_dF": 8.996579210324699e-07,
+      "E_base": -1.1117179597774447,
+      "E_var": -1.1192201710006993
+     },
+     "system": {
+      "seed": 10361053,
+      "method": "LJPME",
+      "N": 60,
+      "tri": false,
+      "bonds": 24,
+      "switch": true,
+      "dispcorr": true,
+      "sec": 0.1
+     }
+    },
+    {
+     "kind": "hunt",
+     "seed": 10361053,
+     "detail": {
+      "variant": "cpu-4threads",
+      "kind": "physics-violation",
+      "rel_dE": 0.006402744927353957,
+      "rel_dF": 8.960110782617891e-07,
+      "E_base": -1.1117179597774447,
+      "E_var": -1.1192201710006993
+     },
+     "system": {
+      "seed": 10361053,
+      "method": "LJPME",
+      "N": 60,
+      "tri": false,
+      "bonds": 24,
+      "switch": true,
+      "dispcorr": true,
+      "sec": 0.1
+     }
+    }
+   ],
+   "minutes": 0.2,
+   "known_links": {
+    "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
+   },
+   "rules": {}
+  },
+  {
+   "code": "pyscf",
+   "date": "2026-12-28",
+   "version": "PySCF 2.15.1",
+   "seeds_from": 10361000,
+   "systems": 300,
+   "clean": 300,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 0.2,
+   "known_links": {},
+   "rules": {}
+  },
+  {
+   "code": "swmm",
+   "date": "2026-12-28",
+   "version": "SWMM 5.2.4",
+   "seeds_from": 10361000,
+   "systems": 40,
+   "clean": 7,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "swmm#255": 6,
+    "swmm#254": 33
+   },
+   "new": [],
+   "minutes": 0.0,
+   "known_links": {
+    "swmm#255": "https://github.com/USEPA/Stormwater-Management-Model/issues/255",
+    "swmm#254": "https://github.com/USEPA/Stormwater-Management-Model/issues/254"
+   },
+   "rules": {
+    "rename": {
+     "n": 40,
+     "max_abs": 0.0
+    },
+    "reorder": {
+     "n": 40,
+     "max_abs": 0.005970344999209805
+    },
+    "units": {
+     "n": 40,
+     "max_abs": 0.04953622934912416
+    },
+    "continuity_max_abs_pct": {
+     "n": 40,
+     "max_abs": 13.309
+    }
+   }
   }
  ]
 }

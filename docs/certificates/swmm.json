@@ -1,27 +1,27 @@
 {
- "clean": 9,
+ "clean": 7,
  "code": "swmm",
  "did_not_run": 0,
  "field": "urban drainage and storm water",
- "issued_utc": "2026-12-27T03:35:52Z",
+ "issued_utc": "2026-12-28T00:26:52Z",
  "known_issues_seen": {
   "swmm#254": {
    "report": "https://github.com/USEPA/Stormwater-Management-Model/issues/254",
-   "results": 31
+   "results": 33
   },
   "swmm#255": {
    "report": "https://github.com/USEPA/Stormwater-Management-Model/issues/255",
-   "results": 2
+   "results": 6
   }
  },
  "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
  "models_tested": 40,
  "name": "SWMM 5 (EPA)",
- "night": "2026-12-27",
+ "night": "2026-12-28",
  "parallel_cases_not_run": 0,
  "release": "SWMM 5.2.4",
- "rerun": "python watch/nightly.py swmm --date 2026-12-27",
- "results_sha256": "3e9a1c9ce0b87a717dbce8897de8f16549d7383bb6c66c21de824890dc69ec28",
+ "rerun": "python watch/nightly.py swmm --date 2026-12-28",
+ "results_sha256": "181f55b5f5a5fe9dc3fc3e5ae428174adde94a316bfd42148bb02d88eefa839b",
  "rules": [
   {
    "holds": true,
@@ -33,7 +33,7 @@
   },
   {
    "holds": false,
-   "largest_deviation": 0.003405865030023789,
+   "largest_deviation": 0.005970344999209805,
    "models": 40,
    "rule": "input order",
    "statement": "listing every section in another order gives the same flows",
@@ -41,7 +41,7 @@
   },
   {
    "holds": false,
-   "largest_deviation": 0.03141910205547381,
+   "largest_deviation": 0.04953622934912416,
    "models": 40,
    "rule": "units",
    "statement": "the same network in US and SI units gives the same flows after conversion",
@@ -49,7 +49,7 @@
   },
   {
    "holds": null,
-   "largest_deviation": 7.451,
+   "largest_deviation": 13.309,
    "models": 40,
    "rule": "continuity",
    "statement": "the program's own runoff and routing continuity error, percent (reported, not a pass/fail rule)",
@@ -57,9 +57,9 @@
   }
  ],
  "schema": "physics-certificate/0.1",
- "seeds_from": 10360000,
- "source_commit": "9d315bb81e8de3eef517907ae8069cb15fb9c93b",
+ "seeds_from": 10361000,
+ "source_commit": "6843a2c046679c3094aa714eb650cf89d67d932a",
  "unmatched_results": 0,
  "verdict": "PASS WITH KNOWN ISSUES",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52048693056"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52191731880"
 }
