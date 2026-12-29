@@ -806,6 +806,325 @@
      "max_abs": 13.309
     }
    }
+  },
+  {
+   "code": "gromacs",
+   "date": "2026-12-29",
+   "version": "GROMACS 2026.3-conda_forge (double precision)",
+   "seeds_from": 10362000,
+   "systems": 75,
+   "clean": 64,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "gromacs#5872": 8,
+    "gromacs#5716": 33
+   },
+   "new": [],
+   "minutes": 2.1,
+   "known_links": {
+    "gromacs#5872": "https://gitlab.com/gromacs/gromacs/-/work_items/5872",
+    "gromacs#5716": "https://gitlab.com/gromacs/gromacs/-/issues/5716"
+   },
+   "rules": {}
+  },
+  {
+   "code": "lammps",
+   "date": "2026-12-29",
+   "version": "LAMMPS 22 Jul 2025 - Update 6",
+   "seeds_from": 10362000,
+   "systems": 160,
+   "clean": 130,
+   "errors": 12,
+   "parallel_not_run": 0,
+   "known": {
+    "lammps#5374": 17,
+    "lammps#5409": 27
+   },
+   "new": [
+    {
+     "kind": "edge",
+     "seed": 10362508,
+     "detail": [
+      "clean-tri-change",
+      "pe -0.3286427161305463 vs -0.34876399792091145"
+     ],
+     "system": {
+      "seed": 10362508,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -37.94761460007159,
+       -1000.0
+      ],
+      "nsplit": 4,
+      "natoms": 58,
+      "base": {
+       "n": 58,
+       "pe": -0.3505062620437764
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10362508,
+     "detail": [
+      "clean-tri-read",
+      "pe -0.3286427161305463 vs -0.34876399792091145"
+     ],
+     "system": {
+      "seed": 10362508,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -37.94761460007159,
+       -1000.0
+      ],
+      "nsplit": 4,
+      "natoms": 58,
+      "base": {
+       "n": 58,
+       "pe": -0.3505062620437764
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10362508,
+     "detail": [
+      "clean-tri-read-np4",
+      "pe -0.32864271613054613 vs -0.34876399792091145"
+     ],
+     "system": {
+      "seed": 10362508,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -37.94761460007159,
+       -1000.0
+      ],
+      "nsplit": 4,
+      "natoms": 58,
+      "base": {
+       "n": 58,
+       "pe": -0.3505062620437764
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10362508,
+     "detail": [
+      "clean-tri-read-np4z",
+      "pe -0.3286427161305463 vs -0.34876399792091145"
+     ],
+     "system": {
+      "seed": 10362508,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -37.94761460007159,
+       -1000.0
+      ],
+      "nsplit": 4,
+      "natoms": 58,
+      "base": {
+       "n": 58,
+       "pe": -0.3505062620437764
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10362508,
+     "detail": [
+      "clean-tri-restart",
+      "pe -0.3286427161305463 vs -0.34876399792091145"
+     ],
+     "system": {
+      "seed": 10362508,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -37.94761460007159,
+       -1000.0
+      ],
+      "nsplit": 4,
+      "natoms": 58,
+      "base": {
+       "n": 58,
+       "pe": -0.3505062620437764
+      },
+      "nknown": 1
+     }
+    },
+    {
+     "kind": "edge",
+     "seed": 10362508,
+     "detail": [
+      "clean-tri-writedata",
+      "pe -0.3286427161305463 vs -0.34876399792091145"
+     ],
+     "system": {
+      "seed": 10362508,
+      "bnd": "ppf",
+      "lo": [
+       -73000.0,
+       -37.94761460007159,
+       -1000.0
+      ],
+      "nsplit": 4,
+      "natoms": 58,
+      "base": {
+       "n": 58,
+       "pe": -0.3505062620437764
+      },
+      "nknown": 1
+     }
+    }
+   ],
+   "minutes": 25.8,
+   "known_links": {
+    "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
+    "lammps#5409": "https://github.com/lammps/lammps/issues/5409"
+   },
+   "rules": {}
+  },
+  {
+   "code": "modflow",
+   "date": "2026-12-29",
+   "version": "MODFLOW 6 6.8.2",
+   "seeds_from": 10362000,
+   "systems": 160,
+   "clean": 150,
+   "errors": 10,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 1.4,
+   "known_links": {},
+   "rules": {
+    "mirror": {
+     "n": 150,
+     "max_abs": 1.8657651696640362e-11
+    },
+    "transpose": {
+     "n": 150,
+     "max_abs": 1.3075864469416058e-12
+    },
+    "scale": {
+     "n": 99,
+     "max_abs": 2.2604240508703556e-11
+    },
+    "superpose": {
+     "n": 99,
+     "max_abs": 4.404554068211913e-12
+    },
+    "wellorder": {
+     "n": 83,
+     "max_abs": 0.0
+    },
+    "wellsplit": {
+     "n": 99,
+     "max_abs": 0.0
+    },
+    "solver": {
+     "n": 150,
+     "max_abs": 1.5203395336547772e-11
+    },
+    "budget_pct": {
+     "n": 150,
+     "max_abs": 0.0
+    },
+    "rivorder": {
+     "n": 51,
+     "max_abs": 0.0
+    },
+    "drnsplit": {
+     "n": 51,
+     "max_abs": 1.4448363157999206e-12
+    },
+    "pkgsplit": {
+     "n": 51,
+     "max_abs": 0.0
+    }
+   }
+  },
+  {
+   "code": "openmm",
+   "date": "2026-12-29",
+   "version": "OpenMM 8.6.1",
+   "seeds_from": 10362000,
+   "systems": 200,
+   "clean": 191,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "openmm#5612": 27
+   },
+   "new": [],
+   "minutes": 0.2,
+   "known_links": {
+    "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
+   },
+   "rules": {}
+  },
+  {
+   "code": "pyscf",
+   "date": "2026-12-29",
+   "version": "PySCF 2.15.1",
+   "seeds_from": 10362000,
+   "systems": 300,
+   "clean": 300,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 0.3,
+   "known_links": {},
+   "rules": {}
+  },
+  {
+   "code": "swmm",
+   "date": "2026-12-29",
+   "version": "SWMM 5.2.4",
+   "seeds_from": 10362000,
+   "systems": 40,
+   "clean": 6,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "swmm#254": 34,
+    "swmm#255": 9
+   },
+   "new": [],
+   "minutes": 0.0,
+   "known_links": {
+    "swmm#254": "https://github.com/USEPA/Stormwater-Management-Model/issues/254",
+    "swmm#255": "https://github.com/USEPA/Stormwater-Management-Model/issues/255"
+   },
+   "rules": {
+    "rename": {
+     "n": 40,
+     "max_abs": 0.0
+    },
+    "reorder": {
+     "n": 40,
+     "max_abs": 0.004460466664391567
+    },
+    "units": {
+     "n": 40,
+     "max_abs": 0.3979041677204657
+    },
+    "continuity_max_abs_pct": {
+     "n": 40,
+     "max_abs": 10.499
+    }
+   }
   }
  ]
 }

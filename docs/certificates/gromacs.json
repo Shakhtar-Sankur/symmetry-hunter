@@ -1,27 +1,27 @@
 {
- "clean": 67,
+ "clean": 64,
  "code": "gromacs",
  "did_not_run": 0,
  "field": "molecular dynamics",
- "issued_utc": "2026-12-28T00:26:52Z",
+ "issued_utc": "2026-12-29T03:29:24Z",
  "known_issues_seen": {
   "gromacs#5716": {
    "report": "https://gitlab.com/gromacs/gromacs/-/issues/5716",
-   "results": 56
+   "results": 33
   },
   "gromacs#5872": {
    "report": "https://gitlab.com/gromacs/gromacs/-/work_items/5872",
-   "results": 4
+   "results": 8
   }
  },
  "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
  "models_tested": 75,
  "name": "GROMACS",
- "night": "2026-12-28",
+ "night": "2026-12-29",
  "parallel_cases_not_run": 0,
  "release": "GROMACS 2026.3-conda_forge (double precision)",
- "rerun": "python watch/nightly.py gromacs --date 2026-12-28",
- "results_sha256": "0b78f6fa71dadf221f113e8ddc53302adc97d4d7e07a75ff5891b2be7901ebcf",
+ "rerun": "python watch/nightly.py gromacs --date 2026-12-29",
+ "results_sha256": "5744b38d31a68942b8e414439b1965736132da99f3ee05ccef48bb83edfbedc7",
  "rules": [
   {
    "rule": "translation",
@@ -45,9 +45,9 @@
   }
  ],
  "schema": "physics-certificate/0.1",
- "seeds_from": 10361000,
- "source_commit": "6843a2c046679c3094aa714eb650cf89d67d932a",
+ "seeds_from": 10362000,
+ "source_commit": "de1e8dd9e801db51ef036e7cbde18114c8246b3d",
  "unmatched_results": 0,
  "verdict": "PASS WITH KNOWN ISSUES",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52191731880"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52437861015"
 }

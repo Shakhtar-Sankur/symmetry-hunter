@@ -1,38 +1,38 @@
 {
- "clean": 154,
+ "clean": 150,
  "code": "modflow",
- "did_not_run": 5,
+ "did_not_run": 10,
  "field": "groundwater flow",
- "issued_utc": "2026-12-28T00:26:52Z",
+ "issued_utc": "2026-12-29T03:29:24Z",
  "known_issues_seen": {},
  "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
  "models_tested": 160,
  "name": "MODFLOW 6 (USGS)",
- "night": "2026-12-28",
+ "night": "2026-12-29",
  "parallel_cases_not_run": 0,
  "release": "MODFLOW 6 6.8.2",
- "rerun": "python watch/nightly.py modflow --date 2026-12-28",
- "results_sha256": "75a1509c5d0daff9b6edfac28c2a7dd3ffd9112a6044735fce3df3ba5f305c2b",
+ "rerun": "python watch/nightly.py modflow --date 2026-12-29",
+ "results_sha256": "77e03bcbe752e54dd3db050fbd391d6f19034eb0f542bda4723aa192e9bd7a5c",
  "rules": [
   {
    "holds": true,
-   "largest_deviation": 1.8338523071718177e-11,
-   "models": 154,
+   "largest_deviation": 1.8657651696640362e-11,
+   "models": 150,
    "rule": "mirror",
    "statement": "mirrored model gives mirrored heads",
    "tolerance": 1e-07
   },
   {
    "holds": true,
-   "largest_deviation": 1.3749774851166552e-12,
-   "models": 154,
+   "largest_deviation": 1.3075864469416058e-12,
+   "models": 150,
    "rule": "transpose",
    "statement": "rows and columns swapped gives transposed heads",
    "tolerance": 1e-07
   },
   {
    "holds": true,
-   "largest_deviation": 1.40359428525762e-11,
+   "largest_deviation": 2.2604240508703556e-11,
    "models": 99,
    "rule": "scaling",
    "statement": "every stress and fixed head times c gives heads times c (confined models)",
@@ -40,7 +40,7 @@
   },
   {
    "holds": true,
-   "largest_deviation": 1.3261581198672748e-11,
+   "largest_deviation": 4.404554068211913e-12,
    "models": 99,
    "rule": "superposition",
    "statement": "h(A+B) = h(A) + h(B) - h(0) (confined models)",
@@ -49,7 +49,7 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 78,
+   "models": 83,
    "rule": "well order",
    "statement": "wells listed in another order give identical heads",
    "tolerance": 1e-07
@@ -65,15 +65,15 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 56,
+   "models": 51,
    "rule": "river order",
    "statement": "river cells listed in another order give identical heads (water-table models)",
    "tolerance": 1e-06
   },
   {
    "holds": true,
-   "largest_deviation": 9.083694657993199e-13,
-   "models": 56,
+   "largest_deviation": 1.4448363157999206e-12,
+   "models": 51,
    "rule": "drain split",
    "statement": "a drain split into two half-conductance drains gives identical heads",
    "tolerance": 1e-06
@@ -81,15 +81,15 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 56,
+   "models": 51,
    "rule": "package split",
    "statement": "rivers split across two packages give identical heads",
    "tolerance": 1e-06
   },
   {
    "holds": true,
-   "largest_deviation": 1.3671535419121764e-11,
-   "models": 155,
+   "largest_deviation": 1.5203395336547772e-11,
+   "models": 150,
    "rule": "solver",
    "statement": "another linear solver or preconditioner gives the same heads to tolerance",
    "tolerance": 1e-06
@@ -97,16 +97,16 @@
   {
    "holds": true,
    "largest_deviation": 0.0,
-   "models": 155,
+   "models": 150,
    "rule": "water budget",
    "statement": "the program's own water budget closes (percent discrepancy)",
    "tolerance": 0.0001
   }
  ],
  "schema": "physics-certificate/0.1",
- "seeds_from": 10361000,
- "source_commit": "6843a2c046679c3094aa714eb650cf89d67d932a",
- "unmatched_results": 2,
- "verdict": "FINDINGS UNDER REVIEW",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52191731880"
+ "seeds_from": 10362000,
+ "source_commit": "de1e8dd9e801db51ef036e7cbde18114c8246b3d",
+ "unmatched_results": 0,
+ "verdict": "PASS",
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52437861015"
 }
