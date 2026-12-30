@@ -1,4 +1,8 @@
+<img src="assets/banner.jpg" alt="Symmetry Hunter: six science codes tested against the laws of physics every night" width="100%">
+
 # Symmetry Hunter
+
+By **[Sankur Kundu](https://shakhtar-sankur.github.io)** · **[Live page](https://shakhtar-sankur.github.io/symmetry-hunter/)**
 
 Automatic consistency testing for molecular simulation and quantum chemistry codes.
 
