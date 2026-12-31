@@ -1322,6 +1322,180 @@
      "max_abs": 3.486
     }
    }
+  },
+  {
+   "code": "gromacs",
+   "date": "2026-12-31",
+   "version": "GROMACS 2026.3-conda_forge (double precision)",
+   "seeds_from": 10364000,
+   "systems": 75,
+   "clean": 65,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "gromacs#5872": 7,
+    "gromacs#5716": 45
+   },
+   "new": [],
+   "minutes": 1.6,
+   "known_links": {
+    "gromacs#5872": "https://gitlab.com/gromacs/gromacs/-/work_items/5872",
+    "gromacs#5716": "https://gitlab.com/gromacs/gromacs/-/issues/5716"
+   },
+   "rules": {}
+  },
+  {
+   "code": "lammps",
+   "date": "2026-12-31",
+   "version": "LAMMPS 22 Jul 2025 - Update 6",
+   "seeds_from": 10364000,
+   "systems": 160,
+   "clean": 133,
+   "errors": 9,
+   "parallel_not_run": 0,
+   "known": {
+    "lammps#5374": 10,
+    "lammps#5409": 27
+   },
+   "new": [],
+   "minutes": 25.9,
+   "known_links": {
+    "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
+    "lammps#5409": "https://github.com/lammps/lammps/issues/5409"
+   },
+   "rules": {}
+  },
+  {
+   "code": "modflow",
+   "date": "2026-12-31",
+   "version": "MODFLOW 6 6.8.2",
+   "seeds_from": 10364000,
+   "systems": 160,
+   "clean": 154,
+   "errors": 6,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 1.1,
+   "known_links": {},
+   "rules": {
+    "mirror": {
+     "n": 154,
+     "max_abs": 2.055516914652224e-11
+    },
+    "transpose": {
+     "n": 154,
+     "max_abs": 1.574127216074469e-12
+    },
+    "scale": {
+     "n": 97,
+     "max_abs": 1.0802753963938896e-11
+    },
+    "superpose": {
+     "n": 97,
+     "max_abs": 5.524160910950931e-12
+    },
+    "wellorder": {
+     "n": 72,
+     "max_abs": 0.0
+    },
+    "wellsplit": {
+     "n": 97,
+     "max_abs": 0.0
+    },
+    "solver": {
+     "n": 154,
+     "max_abs": 1.1657190363328859e-11
+    },
+    "budget_pct": {
+     "n": 154,
+     "max_abs": 0.0
+    },
+    "rivorder": {
+     "n": 57,
+     "max_abs": 0.0
+    },
+    "drnsplit": {
+     "n": 57,
+     "max_abs": 5.078427385595697e-13
+    },
+    "pkgsplit": {
+     "n": 57,
+     "max_abs": 0.0
+    }
+   }
+  },
+  {
+   "code": "openmm",
+   "date": "2026-12-31",
+   "version": "OpenMM 8.6.1",
+   "seeds_from": 10364000,
+   "systems": 200,
+   "clean": 197,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "openmm#5612": 13
+   },
+   "new": [],
+   "minutes": 0.2,
+   "known_links": {
+    "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
+   },
+   "rules": {}
+  },
+  {
+   "code": "pyscf",
+   "date": "2026-12-31",
+   "version": "PySCF 2.15.1",
+   "seeds_from": 10364000,
+   "systems": 300,
+   "clean": 300,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 0.2,
+   "known_links": {},
+   "rules": {}
+  },
+  {
+   "code": "swmm",
+   "date": "2026-12-31",
+   "version": "SWMM 5.2.4",
+   "seeds_from": 10364000,
+   "systems": 40,
+   "clean": 6,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "swmm#254": 34,
+    "swmm#255": 3
+   },
+   "new": [],
+   "minutes": 0.0,
+   "known_links": {
+    "swmm#254": "https://github.com/USEPA/Stormwater-Management-Model/issues/254",
+    "swmm#255": "https://github.com/USEPA/Stormwater-Management-Model/issues/255"
+   },
+   "rules": {
+    "rename": {
+     "n": 40,
+     "max_abs": 0.0
+    },
+    "reorder": {
+     "n": 40,
+     "max_abs": 0.7793540488111964
+    },
+    "units": {
+     "n": 40,
+     "max_abs": 0.7793540045766618
+    },
+    "continuity_max_abs_pct": {
+     "n": 40,
+     "max_abs": 3.353
+    }
+   }
   }
  ]
 }
