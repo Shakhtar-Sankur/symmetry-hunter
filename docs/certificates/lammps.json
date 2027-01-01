@@ -1,27 +1,27 @@
 {
- "clean": 133,
+ "clean": 128,
  "code": "lammps",
  "did_not_run": 9,
  "field": "molecular dynamics",
- "issued_utc": "2026-12-31T01:34:58Z",
+ "issued_utc": "2027-01-01T01:53:01Z",
  "known_issues_seen": {
   "lammps#5374": {
    "report": "https://github.com/lammps/lammps/issues/5374",
-   "results": 10
+   "results": 17
   },
   "lammps#5409": {
    "report": "https://github.com/lammps/lammps/issues/5409",
-   "results": 27
+   "results": 55
   }
  },
  "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
  "models_tested": 160,
  "name": "LAMMPS",
- "night": "2026-12-31",
+ "night": "2027-01-01",
  "parallel_cases_not_run": 0,
  "release": "LAMMPS 22 Jul 2025 - Update 6",
- "rerun": "python watch/nightly.py lammps --date 2026-12-31",
- "results_sha256": "bc16e35b7cde26184fc8ac2504918738e1a4840e5296662ac0000a573b4da5b4",
+ "rerun": "python watch/nightly.py lammps --date 2027-01-01",
+ "results_sha256": "81b2e6e394273b83fcf5d811934b04297dbeae062bca80038a6c527666c42c16",
  "rules": [
   {
    "rule": "translation",
@@ -45,9 +45,9 @@
   }
  ],
  "schema": "physics-certificate/0.1",
- "seeds_from": 10364000,
- "source_commit": "57a79bd190113bfa2c8d5b7267a5c9cebcde94b4",
- "unmatched_results": 0,
- "verdict": "PASS WITH KNOWN ISSUES",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/52876165984"
+ "seeds_from": 10365000,
+ "source_commit": "d34017747bca106d37123c2dc9e738512a2f02fe",
+ "unmatched_results": 1,
+ "verdict": "FINDINGS UNDER REVIEW",
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/53069127912"
 }

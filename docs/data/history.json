@@ -1496,6 +1496,205 @@
      "max_abs": 3.353
     }
    }
+  },
+  {
+   "code": "gromacs",
+   "date": "2027-01-01",
+   "version": "GROMACS 2026.3-conda_forge (double precision)",
+   "seeds_from": 10365000,
+   "systems": 75,
+   "clean": 66,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "gromacs#5872": 5,
+    "gromacs#5716": 70
+   },
+   "new": [],
+   "minutes": 1.6,
+   "known_links": {
+    "gromacs#5872": "https://gitlab.com/gromacs/gromacs/-/work_items/5872",
+    "gromacs#5716": "https://gitlab.com/gromacs/gromacs/-/issues/5716"
+   },
+   "rules": {}
+  },
+  {
+   "code": "lammps",
+   "date": "2027-01-01",
+   "version": "LAMMPS 22 Jul 2025 - Update 6",
+   "seeds_from": 10365000,
+   "systems": 160,
+   "clean": 128,
+   "errors": 9,
+   "parallel_not_run": 0,
+   "known": {
+    "lammps#5374": 17,
+    "lammps#5409": 55
+   },
+   "new": [
+    {
+     "kind": "edge",
+     "seed": 10365524,
+     "detail": [
+      "replicate",
+      "pe -0.3494059878690078 vs -0.3526951707224164"
+     ],
+     "system": {
+      "seed": 10365524,
+      "bnd": "fpp",
+      "lo": [
+       1000.0,
+       -1000.0,
+       -36.8868490151099
+      ],
+      "nsplit": 3,
+      "natoms": 43,
+      "base": {
+       "n": 43,
+       "pe": -0.3526951707224164
+      },
+      "nknown": 1
+     }
+    }
+   ],
+   "minutes": 25.4,
+   "known_links": {
+    "lammps#5374": "https://github.com/lammps/lammps/issues/5374",
+    "lammps#5409": "https://github.com/lammps/lammps/issues/5409"
+   },
+   "rules": {}
+  },
+  {
+   "code": "modflow",
+   "date": "2027-01-01",
+   "version": "MODFLOW 6 6.8.2",
+   "seeds_from": 10365000,
+   "systems": 160,
+   "clean": 153,
+   "errors": 7,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 0.9,
+   "known_links": {},
+   "rules": {
+    "mirror": {
+     "n": 153,
+     "max_abs": 1.58993510013237e-11
+    },
+    "transpose": {
+     "n": 153,
+     "max_abs": 7.291014433222348e-13
+    },
+    "scale": {
+     "n": 100,
+     "max_abs": 1.033780340126744e-11
+    },
+    "superpose": {
+     "n": 100,
+     "max_abs": 1.1550409125539307e-11
+    },
+    "wellorder": {
+     "n": 80,
+     "max_abs": 0.0
+    },
+    "wellsplit": {
+     "n": 100,
+     "max_abs": 0.0
+    },
+    "solver": {
+     "n": 153,
+     "max_abs": 1.459093846345625e-11
+    },
+    "budget_pct": {
+     "n": 153,
+     "max_abs": 0.0
+    },
+    "rivorder": {
+     "n": 53,
+     "max_abs": 0.0
+    },
+    "drnsplit": {
+     "n": 53,
+     "max_abs": 3.514669300449124e-13
+    },
+    "pkgsplit": {
+     "n": 53,
+     "max_abs": 0.0
+    }
+   }
+  },
+  {
+   "code": "openmm",
+   "date": "2027-01-01",
+   "version": "OpenMM 8.6.1",
+   "seeds_from": 10365000,
+   "systems": 200,
+   "clean": 196,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "openmm#5612": 10
+   },
+   "new": [],
+   "minutes": 0.1,
+   "known_links": {
+    "openmm#5612": "https://github.com/openmm/openmm/issues/5612"
+   },
+   "rules": {}
+  },
+  {
+   "code": "pyscf",
+   "date": "2027-01-01",
+   "version": "PySCF 2.15.1",
+   "seeds_from": 10365000,
+   "systems": 300,
+   "clean": 299,
+   "errors": 1,
+   "parallel_not_run": 0,
+   "known": {},
+   "new": [],
+   "minutes": 0.2,
+   "known_links": {},
+   "rules": {}
+  },
+  {
+   "code": "swmm",
+   "date": "2027-01-01",
+   "version": "SWMM 5.2.4",
+   "seeds_from": 10365000,
+   "systems": 40,
+   "clean": 5,
+   "errors": 0,
+   "parallel_not_run": 0,
+   "known": {
+    "swmm#254": 35,
+    "swmm#255": 7
+   },
+   "new": [],
+   "minutes": 0.0,
+   "known_links": {
+    "swmm#254": "https://github.com/USEPA/Stormwater-Management-Model/issues/254",
+    "swmm#255": "https://github.com/USEPA/Stormwater-Management-Model/issues/255"
+   },
+   "rules": {
+    "rename": {
+     "n": 40,
+     "max_abs": 0.0
+    },
+    "reorder": {
+     "n": 40,
+     "max_abs": 0.004707079898971213
+    },
+    "units": {
+     "n": 40,
+     "max_abs": 0.015110920564459585
+    },
+    "continuity_max_abs_pct": {
+     "n": 40,
+     "max_abs": 5.397
+    }
+   }
   }
  ]
 }
