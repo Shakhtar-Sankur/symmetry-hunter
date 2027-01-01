@@ -120,10 +120,13 @@ def exact_pairs(s, X):
                     r = float(r2); out.append((4 * (r ** -6 - r ** -3) / n, any(sh[k] and (face[i][k] or face[j][k]) for k in range(3))))
     return out
 
-def explained(delta, pairs, tol=1e-9, most=3):
-    """True if an energy error is exactly the sum of at most `most` missed (-) or doubled (+) pairs at a periodic face."""
+def explained(delta, pairs, tol=1e-9, most=3, copies=1):
+    """True if an energy error is exactly the sum of at most `most` missed (-) or doubled (+) pairs at a periodic face.
+    A replicated box holds `copies` images of every pair, each of which can be wrong; energies are per atom, so the
+    error is scaled back to the original box."""
+    delta *= copies
     if abs(delta) <= tol: return True
-    e = [p[0] for p in pairs if p[1] and abs(p[0]) > tol]
+    e = [p[0] for p in pairs if p[1] and abs(p[0]) > tol] * copies
     return any(abs(sum(c) - d) <= tol for d in (delta, -delta) for m in range(1, most + 1) for c in itertools.combinations(e, m))
 
 with open(OUT, 'a') as fo:
@@ -153,7 +156,7 @@ with open(OUT, 'a') as fo:
                     c = k.startswith('clean-')          # which of the two is wrong, and by exactly which pairs?
                     if c not in pairs: pairs[c] = exact_pairs(s, [p for i, p in enumerate(s['x']) if not (c and i in s['known'])])
                     ex = sum(p[0] for p in pairs[c])
-                    if explained(r['pe'] - ex, pairs[c]) and explained(ref['pe'] - ex, pairs[c]):
+                    if explained(r['pe'] - ex, pairs[c], copies=mult) and explained(ref['pe'] - ex, pairs[c]):
                         k5374.append((k, f'{msg}, exact {ex!r}')); continue
                 else: continue
                 (known if k.startswith('tri') and s['known'] else viol).append((k, msg))
