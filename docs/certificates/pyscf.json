@@ -3,16 +3,16 @@
  "code": "pyscf",
  "did_not_run": 1,
  "field": "quantum chemistry (periodic)",
- "issued_utc": "2027-01-01T01:53:01Z",
+ "issued_utc": "2027-01-02T01:44:40Z",
  "known_issues_seen": {},
  "method": "https://github.com/Shakhtar-Sankur/symmetry-hunter#readme",
  "models_tested": 300,
  "name": "PySCF",
- "night": "2027-01-01",
+ "night": "2027-01-02",
  "parallel_cases_not_run": 0,
  "release": "PySCF 2.15.1",
- "rerun": "python watch/nightly.py pyscf --date 2027-01-01",
- "results_sha256": "8de4c56e0c7d8f738815053c9c465c94f09aec0a2421f0631b01c286cf322fab",
+ "rerun": "python watch/nightly.py pyscf --date 2027-01-02",
+ "results_sha256": "883936692c8bb373718644076465228329c025737f314256bfeadfb8941650d7",
  "rules": [
   {
    "rule": "equivalent cell",
@@ -24,9 +24,9 @@
   }
  ],
  "schema": "physics-certificate/0.1",
- "seeds_from": 10365000,
- "source_commit": "d34017747bca106d37123c2dc9e738512a2f02fe",
+ "seeds_from": 10366000,
+ "source_commit": "5cb8dac124fb9b820b1a34f2ea3512b667c8acdb",
  "unmatched_results": 0,
  "verdict": "PASS",
- "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/53069127912"
+ "workflow_run": "https://github.com/Shakhtar-Sankur/symmetry-hunter/actions/runs/53228502061"
 }
